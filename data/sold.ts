@@ -51,6 +51,8 @@ const base: Record<string, number> = {
   "sunshine-lily-graduation-bouquet": 36,
   "sunflower-rose-graduation-bouquet": 31,
   "red-rose-convocation-bouquet": 25,
+  // New arrival (4 Dec 2026)
+  "cappuccino-elegance-19-roses": 29,
 };
 
 export const sold: Record<string, number> = { ...base };
