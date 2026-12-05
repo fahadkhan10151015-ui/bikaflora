@@ -141,7 +141,7 @@ export const products: Product[] = [
     price: 140,
     compareAt: 165,
     categories: ["premium-bouquets", "best-seller", "anniversary-valentine-bouquets"],
-    images: ["/products/red-soap-rose-heart-large/red-soap-rose-heart-bouquet-kl.webp", "/products/red-soap-rose-heart-large/woman-holding-red-rose-heart-45x50cm.webp", "/products/red-soap-rose-heart-large/red-rose-heart-top-view.webp", "/products/red-soap-rose-heart-large/red-rose-heart-product-details.webp"],
+    images: ["https://nmbyvevxdrlgxjepxtuh.supabase.co/storage/v1/object/public/site-media/products/red-soap-rose-heart-large/red-soap-rose-heart-bouquet-kl.webp", "https://nmbyvevxdrlgxjepxtuh.supabase.co/storage/v1/object/public/site-media/products/red-soap-rose-heart-large/woman-holding-red-rose-heart-45x50cm.webp", "https://nmbyvevxdrlgxjepxtuh.supabase.co/storage/v1/object/public/site-media/products/red-soap-rose-heart-large/red-rose-heart-top-view.webp", "/products/red-soap-rose-heart-large/red-rose-heart-product-details.webp"],
     badge: "Top Seller",
     short: "25 red soap roses layered into a heart with caspia. Our top-selling bouquet.",
     description: "Our top-selling bouquet in classic red. A heart-shaped bouquet of 25 red soap roses in 7 layers with preserved caspia, wrapped in layered blush paper and tied with a burgundy ribbon.",
