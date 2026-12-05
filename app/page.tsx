@@ -1,3 +1,4 @@
+import SeasonBanner from "@/components/sections/SeasonBanner";
 import { HERO_BOUQUET_SIZES, siteImages } from "@/lib/images";
 import { getImageProps } from "next/image";
 import Link from "next/link";
@@ -55,6 +56,7 @@ export default function Home() {
       <section className="bg-white border-b border-blush-2"><div className="container-x py-8"><TrustBar /></div></section>
 
       <CategoryCircles />
+      <SeasonBanner />
 
       {/* PRODUCTS (like a shop front). Rows with fewer than 2 products hide themselves. */}
       <ProductRow eyebrow="Customer favourites" title="Best Sellers" href="/category/best-seller" items={popular} total={productsInCategory("best-seller").length} />

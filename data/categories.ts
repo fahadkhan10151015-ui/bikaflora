@@ -30,6 +30,16 @@ export const allCategories: Category[] = [
     content: [{ heading: "Why customers love these", body: "Every best seller is hand-tied by our florists, photographed before delivery and sent with a free message card." }],
   },
   {
+    slug: "christmas-new-year-flowers",
+    name: "Christmas & New Year Bouquets",
+    short: "Festive roses and gift boxes",
+    image: "/products/red-rose-gift-box/red-rose-gift-box-lights-on.webp",
+    seoTitle: "Christmas Flower Delivery KL | Christmas & New Year Bouquets",
+    seoDescription: "Christmas and New Year bouquets in KL from RM65: red rose hearts, Ferrero roses and glowing gift boxes. Pre-order for Christmas Eve and New Year's Eve.",
+    intro: "Festive bouquets for Christmas and New Year, handmade in KL.",
+    content: [],
+  },
+  {
     slug: "fresh-flowers",
     name: "Fresh Flowers",
     short: "Fresh-cut blooms, hand-tied today",

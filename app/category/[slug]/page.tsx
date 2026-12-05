@@ -9,6 +9,7 @@ import JsonLd from "@/components/ui/JsonLd";
 import { pageMeta } from "@/lib/seo";
 import { collectionSeo } from "@/data/collection-seo";
 import CollectionGuide from "@/components/sections/CollectionGuide";
+import FestiveHero from "@/components/sections/FestiveHero";
 import FillImage from "@/components/ui/FillImage";
 import { Zap, Camera, Hourglass, ArrowDown } from "lucide-react";
 import { absoluteUrl } from "@/lib/site";
@@ -32,6 +33,9 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
     <>
       <JsonLd data={{ "@context": "https://schema.org", "@type": "CollectionPage", name: seo?.h1 ?? c.name, description: seo?.description ?? c.seoDescription, url: absoluteUrl(`/category/${c.slug}`),
         mainEntity: { "@type": "ItemList", itemListElement: items.map((p, i) => ({ "@type": "ListItem", position: i + 1, url: absoluteUrl(`/product/${p.slug}`), name: p.name })) } }} />
+      {c.slug === "christmas-new-year-flowers" ? (
+        <FestiveHero h1={seo?.h1 ?? c.name} intro={seo?.intro ?? `<p>${c.intro}</p>`} count={items.length} image={c.image} name={c.name} path={`/category/${c.slug}`} />
+      ) : (
       <div className="cat-hero relative overflow-hidden bg-gradient-to-br from-blush via-[#fbf3ee] to-cream border-b border-blush-2">
         <div className="container-x pb-12 md:pb-14 grid md:grid-cols-[minmax(0,1fr)_380px] lg:grid-cols-[minmax(0,1fr)_440px] gap-8 lg:gap-12 items-center">
           <div>
@@ -56,6 +60,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
           )}
         </div>
       </div>
+      )}
       <div className="container-x mt-10 md:mt-14">
         <div id="bouquets" className="scroll-mt-32 grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-2.5 sm:gap-4 md:gap-6">{items.map((p, i) => <ProductCard key={p.slug} p={p} priority={i < 4} />)}</div>
         {seo ? (

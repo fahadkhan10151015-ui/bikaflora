@@ -292,3 +292,22 @@ html.dark .prose-blog blockquote { background: rgb(255 255 255 / .05); }
 
 /* Orbiting hero flowers stay hidden until their animation starts (after the page has loaded). */
 .hero-orbiter { opacity: 0; }
+
+/* Christmas & New Year collection hero: pine green into wine red, gold accents, static CSS sparkles. */
+.festive-hero { background: radial-gradient(120% 90% at 0% 0%, #1d4a3a 0%, #12352a 38%, #0f2721 62%, #3b0f19 100%); }
+.festive-sparkles {
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 18%, rgb(232 207 152 / .9), transparent 60%),
+    radial-gradient(1px 1px at 28% 72%, rgb(255 255 255 / .7), transparent 60%),
+    radial-gradient(2px 2px at 44% 30%, rgb(232 207 152 / .8), transparent 60%),
+    radial-gradient(1px 1px at 63% 12%, rgb(255 255 255 / .6), transparent 60%),
+    radial-gradient(1.5px 1.5px at 78% 64%, rgb(232 207 152 / .75), transparent 60%),
+    radial-gradient(1px 1px at 90% 26%, rgb(255 255 255 / .7), transparent 60%),
+    radial-gradient(1.5px 1.5px at 6% 86%, rgb(255 255 255 / .55), transparent 60%),
+    radial-gradient(2px 2px at 56% 88%, rgb(232 207 152 / .6), transparent 60%);
+  opacity: .9;
+}
+.festive-frame { box-shadow: 0 30px 60px -20px rgb(0 0 0 / .55), 0 0 0 6px rgb(232 207 152 / .35); }
+.festive-intro a { color: #e8cf98; text-decoration: underline; text-underline-offset: 3px; }
+.festive-crumbs nav, .festive-crumbs a, .festive-crumbs li, .festive-crumbs span { color: rgb(255 255 255 / .72) !important; }
+.festive-crumbs a:hover { color: #fff !important; }
