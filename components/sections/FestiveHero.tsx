@@ -35,9 +35,9 @@ export default function FestiveHero({ h1, intro, count, image, name, path }: { h
         </div>
         <div className="relative hidden md:block">
           <div className="festive-frame relative aspect-[4/5] rounded-[2rem] overflow-hidden -rotate-1">
-            <FillImage src={image} alt="Red rose gift box glowing with LED lights, a festive Christmas gift from BikaFlora" w={420} h={525} sizes="420px" quality={75} loading="eager" className="object-cover" />
+            <FillImage src={image} alt="Christmas and New Year bouquets: Ferrero red roses, a red rose heart and a glowing gift box for delivery in KL and Selangor" w={420} h={525} sizes="420px" quality={75} loading="eager" className="object-cover" />
           </div>
-          <span className="absolute -bottom-4 -left-4 rounded-2xl bg-[#7a1f2b] px-4 py-3 text-sm font-semibold shadow-xl ring-1 ring-[#e8cf98]/40">Selamat Hari Krismas ✦ Happy New Year</span>
+          <span className="absolute -top-4 -right-3 rounded-2xl bg-[#7a1f2b] px-4 py-3 text-sm font-semibold shadow-xl ring-1 ring-[#e8cf98]/40">Selamat Hari Krismas ✦ 新年快乐</span>
         </div>
       </div>
     </div>
