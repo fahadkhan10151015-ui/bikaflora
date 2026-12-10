@@ -36,6 +36,7 @@ const nextConfig = {
       { source: "/video/:path*", headers: [{ key: "Cache-Control", value: media }] },
       { source: "/products/:path*", headers: [{ key: "Cache-Control", value: media }] },
       { source: "/images/:path*", headers: [{ key: "Cache-Control", value: media }] },
+      { source: "/_img/:path*", headers: [{ key: "Cache-Control", value: media }] },
       { source: "/brand/:path*", headers: [{ key: "Cache-Control", value: media }] },
     ];
   },
