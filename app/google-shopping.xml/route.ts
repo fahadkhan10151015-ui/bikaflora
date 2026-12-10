@@ -1,7 +1,12 @@
 // Google Merchant Center product feed (RSS 2.0 with the g: namespace).
 // Merchant Center reads it from https://bikaflora.my/google-shopping.xml once a day.
-// Built from the same product list the site uses, so prices and sale prices always match the product pages.
-import { products, isAddOn } from "@/data/products";
+//
+// Products come from Supabase: the admin panel's product edits (content table, kind "product") and
+// price edits (product_overrides table) are fetched here and laid over the built-in product list.
+// It is built on each deploy / admin "Publish", the same moment the product pages are rebuilt, so the
+// feed's prices always match the pages (Merchant Center rejects products when they differ).
+import { products as builtProducts, isAddOn, type Product } from "@/data/products";
+import { restGet } from "@/lib/rest";
 import { allCategories } from "@/data/categories";
 import { site, absoluteUrl } from "@/lib/site";
 
@@ -17,7 +22,39 @@ const catName = (slug: string) => allCategories.find((c) => c.slug === slug)?.na
 const GOOGLE_CAT_ARTIFICIAL = "Home & Garden > Decor > Artificial Flora";
 const GOOGLE_CAT_FRESH = "Home & Garden > Plants > Flowers";
 
-export function GET() {
+type PriceRow = { slug: string; price: number | null; compare_at: number | null };
+type ContentRow = { key: string; data: Partial<Product> | null; deleted: boolean | null };
+const EDITABLE = ["name", "sku", "short", "description", "size", "categories", "images"] as const;
+
+/** The product list with the latest Supabase edits applied (falls back to the built list if Supabase can't be reached). */
+async function productsFromSupabase(): Promise<Product[]> {
+  const list = builtProducts.map((p) => ({ ...p }));
+  const [prices, docs] = await Promise.all([
+    restGet<PriceRow[]>("product_overrides?select=slug,price,compare_at"),
+    restGet<ContentRow[]>("content?select=key,data,deleted&kind=eq.product"),
+  ]);
+  for (const row of docs ?? []) {
+    const slug = row.key.replace(/^product:/, "");
+    const i = list.findIndex((p) => p.slug === slug);
+    if (row.deleted) { if (i >= 0) list.splice(i, 1); continue; }
+    const d = row.data ?? {};
+    if (i >= 0) {
+      for (const k of EDITABLE) if (d[k] !== undefined && d[k] !== null) (list[i] as Record<string, unknown>)[k] = d[k];
+    } else if (d.name && d.price !== undefined && Array.isArray(d.images) && d.images.length) {
+      list.push({ ...(d as Product), slug, sku: d.sku || slug, price: Number(d.price), categories: d.categories ?? [] });
+    }
+  }
+  for (const row of prices ?? []) {
+    const p = list.find((x) => x.slug === row.slug);
+    if (!p) continue;
+    if (row.price != null) p.price = Number(row.price);
+    if (row.compare_at != null) p.compareAt = Number(row.compare_at) > p.price ? Number(row.compare_at) : undefined;
+  }
+  return list;
+}
+
+export async function GET() {
+  const products = await productsFromSupabase();
   const items = products
     .filter((p) => !isAddOn(p))
     .map((p) => {
