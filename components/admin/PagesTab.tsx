@@ -25,7 +25,7 @@ type Doc = {
   formTitle?: string; formText?: string; custom?: boolean;
 };
 
-const RESERVED = ["home", "about", "faq", "terms", "privacy", "contact", "hero", "blog-categories", "shop", "blog", "product", "category", "flower-delivery", "admin", "account", "login", "signup", "reviews", "favourites", "api", "delivery-information", "refund-policy", "privacy-policy", "forgot-password", "reset-password"];
+const RESERVED = ["home", "about", "faq", "terms", "privacy", "return-refund-policy", "contact", "hero", "blog-categories", "shop", "blog", "product", "category", "flower-delivery", "admin", "account", "login", "signup", "reviews", "favourites", "api", "delivery-information", "refund-policy", "privacy-policy", "forgot-password", "reset-password"];
 
 const pageNames = { hero: "Homepage hero slides", home: "Home", about: "About", contact: "Contact", faq: "FAQ", terms: "Terms & Conditions", privacy: "Privacy Policy" } as const;
 const pagePaths = { hero: "/", home: "/", about: "/about", contact: "/contact", faq: "/faq", terms: "/terms", privacy: "/privacy-policy" } as const;

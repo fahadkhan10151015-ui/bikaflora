@@ -25,7 +25,7 @@ export function allSitemapGroups(): SitemapGroup[] {
     { file: "page-sitemap.xml", title: "Pages", entries: [
       s("/", 1, "daily"), s("/shop", 0.9, "daily"),
       ...["/about", "/contact", "/faq", "/reviews", "/delivery-information"].map((p) => s(p, 0.5, "monthly")),
-      ...["/privacy-policy", "/terms", "/refund-policy"].map((p) => s(p, 0.2, "monthly")),
+      ...["/privacy-policy", "/terms", "/refund-policy", "/return-refund-policy"].map((p) => s(p, 0.2, "monthly")),
       s("/flower-delivery", 0.8), ...locations.map((l) => s(`/flower-delivery/${l.slug}`, 0.7)),
       ...customPages.map((p) => s(`/${p.slug}`, 0.5, "monthly")),
     ] },
