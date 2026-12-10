@@ -28,26 +28,37 @@ export default function CategoryCirclesClient({ compact = false, categories }: {
     el.scrollBy({ left: dir * (item + 16), behavior: "smooth" });
   };
 
-  // Moves slowly and continuously right to left, never stopping on its own (about 35px a second).
-  // The list is shown twice so it loops with no jump. It only waits while a customer is actually swiping it.
+  // Moves slowly and continuously right to left (about 35px a second). The list is shown twice so it loops with no jump.
+  // When a customer swipes, it stops completely and lets the phone scroll on its own (including the glide after the
+  // finger lifts). It only starts again 2.5s after the row has stopped moving, from wherever the customer left it.
   useEffect(() => {
     const el = track.current;
     if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const SPEED = 35; // px per second
-    let raf = 0, last = 0, visible = false, pos = el.scrollLeft, held = false, started = false;
+    let raf = 0, last = 0, visible = false, pos = el.scrollLeft, set = -1, touching = false, started = false;
+    const hold = (ms: number) => { pausedUntil.current = Math.max(pausedUntil.current, Date.now() + ms); };
     const tick = (t: number) => {
       if (!visible) return; // stopped until it scrolls back into view
       raf = requestAnimationFrame(tick);
       const dt = last ? Math.min(t - last, 50) : 0;
       last = t;
       const w = loopWidth();
-      if (!visible || document.hidden || !w || el.scrollWidth <= el.clientWidth + 4) return;
-      if (Date.now() < pausedUntil.current) { held = true; return; }
-      if (held) { pos = el.scrollLeft; held = false; } // carry on from where the customer left it
+      if (document.hidden || !w || el.scrollWidth <= el.clientWidth + 4) return;
+      if (touching || Date.now() < pausedUntil.current) { set = -1; return; }
+      if (set < 0) pos = el.scrollLeft; // carry on from where the customer left it
       pos += (SPEED * dt) / 1000;
       if (pos >= w) pos -= w;
       el.scrollLeft = pos;
+      set = el.scrollLeft;
     };
+    // Any scroll we did not make ourselves (a swipe, its glide, the arrows, a trackpad) pauses the movement.
+    const onScroll = () => { if (set < 0 || Math.abs(el.scrollLeft - set) > 2) { hold(2500); set = -1; } };
+    const down = () => { touching = true; hold(2500); };
+    const up = () => { touching = false; hold(2500); };
+    el.addEventListener("scroll", onScroll, { passive: true });
+    el.addEventListener("touchstart", down, { passive: true });
+    el.addEventListener("touchend", up, { passive: true });
+    el.addEventListener("touchcancel", up, { passive: true });
     // The loop only runs while the row is on screen, and only after the page has finished loading,
     // so it never competes with the first paint (it was costing phones a lot of main-thread time).
     const io = new IntersectionObserver(([e]) => {
@@ -58,10 +69,14 @@ export default function CategoryCirclesClient({ compact = false, categories }: {
     let wait = 0;
     const start = () => { wait = window.setTimeout(() => { started = true; io.observe(el); }, 2500); };
     if (document.readyState === "complete") start(); else window.addEventListener("load", start, { once: true });
-    return () => { cancelAnimationFrame(raf); clearTimeout(wait); window.removeEventListener("load", start); io.disconnect(); };
+    return () => {
+      cancelAnimationFrame(raf); clearTimeout(wait); window.removeEventListener("load", start); io.disconnect();
+      el.removeEventListener("scroll", onScroll); el.removeEventListener("touchstart", down);
+      el.removeEventListener("touchend", up); el.removeEventListener("touchcancel", up);
+    };
   }, [categories.length]);
 
-  const pause = () => (pausedUntil.current = Date.now() + 1500);
+  const pause = () => (pausedUntil.current = Date.now() + 2500);
 
   return (
     <section className={`container-x ${compact ? "mt-6" : "mt-10 md:mt-14"}`} aria-labelledby="shop-by-category">
@@ -75,8 +90,8 @@ export default function CategoryCirclesClient({ compact = false, categories }: {
           <button onClick={() => { pause(); step(1); }} className="w-10 h-10 rounded-full border border-brand/25 grid place-items-center hover:bg-blush" aria-label="More categories"><ChevronRight className="w-5 h-5" /></button>
         </div>
       </div>
-      <div ref={track} onPointerDown={pause} onTouchMove={pause} onWheel={pause}
-        className="-mx-4 px-4 md:mx-0 md:px-0 flex gap-4 md:gap-7 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      <div ref={track} onPointerDown={pause} onWheel={pause}
+        className="-mx-4 px-4 md:mx-0 md:px-0 flex gap-4 md:gap-7 overflow-x-auto overscroll-x-contain pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {[...categories, ...categories].map((c, i) => {
           const copy = i >= categories.length; // second copy is only for the seamless loop
           return (

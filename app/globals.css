@@ -17,8 +17,10 @@
   --color-brand-dark: #151d31;
   --color-petal: #f2b8c6;
   --color-blush: #fbf1f3;
-  --color-blush-2: #eedfe3;
-  --color-cream: #f7f7f5;
+  --color-blush-2: #ebe5e2; /* borders: neutral warm grey (was pink #eedfe3) */
+  --color-cream: #f6f4f0; /* soft panels on the white page */
+  --color-page: #ffffff;  /* page background */
+  --color-line: #ebe7e1;  /* neutral card and divider borders */
   --color-sage: #7e9c86;
   --color-gold: #c9a45c;
   --color-gold-deep: #866428; /* gold for small text on white (5:1 contrast) */
@@ -30,7 +32,7 @@
 }
 
 html { scroll-behavior: smooth; }
-body { background: var(--color-cream); color: var(--color-ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+body { background: var(--color-page); color: var(--color-ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
 h1, h2, h3, .font-serif { font-family: var(--font-serif); font-weight: 600; letter-spacing: -0.01em; font-variant-numeric: lining-nums; font-feature-settings: "lnum" 1; }
 
 .container-x { width: 100%; max-width: 1240px; margin-inline: auto; padding-inline: 1.25rem; }
@@ -107,7 +109,7 @@ h1, h2, h3, .font-serif { font-family: var(--font-serif); font-weight: 600; lett
 .prose-product th, .prose-product td { padding: .6rem .8rem; border-bottom: 1px solid var(--color-blush-2, #f3dfe5); text-align: left; color: var(--color-muted); }
 .prose-product th { color: var(--color-ink); font-weight: 600; }
 .card-hover { transition: transform .25s ease, box-shadow .25s ease; }
-.card-hover:hover { transform: translateY(-4px); box-shadow: 0 18px 40px -18px rgba(16,23,42,.25); }
+.card-hover:hover { transform: translateY(-4px); box-shadow: 0 18px 38px -22px rgba(16,23,42,.28); }
 .petal-bg { background-image: radial-gradient(circle at 10% 20%, #fbe9ee 0, transparent 40%), radial-gradient(circle at 90% 10%, #f4ecdc 0, transparent 35%); }
 
 /* ---------- falling petals ---------- */
@@ -123,7 +125,7 @@ h1, h2, h3, .font-serif { font-family: var(--font-serif); font-weight: 600; lett
 @keyframes slide-in { from { transform: translateX(100%) } to { transform: none } }
 .animate-slide-in { animation: slide-in .28s ease-out }
 .tilt { transform-style: preserve-3d; transition: transform .35s ease, box-shadow .35s ease; }
-.tilt:hover { transform: perspective(900px) rotateX(3deg) rotateY(-3deg) translateY(-6px); box-shadow: 0 30px 50px -25px rgba(16,23,42,.35); }
+.tilt:hover { transform: translateY(-4px); box-shadow: 0 18px 38px -22px rgba(16,23,42,.28); border-color: var(--color-gold); }
 .glass { background: rgba(255,255,255,.72); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
 
 /* ---------- 3D hero stage ---------- */
@@ -135,6 +137,8 @@ h1, h2, h3, .font-serif { font-family: var(--font-serif); font-weight: 600; lett
 .animate-spin-slow { animation: spin-slow 40s linear infinite; }
 /* Hero text ring: starts turning once the page has loaded (data-live is set then), on its own GPU layer. */
 [data-live] .hero-ring { animation: spin-slow 40s linear infinite; will-change: transform; }
+/* The bouquet only tilts in 3D on desktop. On phones the 3D layer sometimes showed the photo mirrored or turned, so it stays flat. */
+@media (min-width: 768px) { .hero-tilt { transform: rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg)); transform-style: preserve-3d; } }
 @keyframes twinkle { 0%,100% { opacity: 0; transform: scale(.4) rotate(0deg) } 50% { opacity: 1; transform: scale(1) rotate(45deg) } }
 .sparkle { animation: twinkle 3.2s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .hero-float, .hero-shadow, .animate-spin-slow, [data-live] .hero-ring { animation: none } }
@@ -216,7 +220,9 @@ h1, h2, h3, .font-serif { font-family: var(--font-serif); font-weight: 600; lett
 /* ---------- Dark mode (toggle in the header; light is the default) ---------- */
 html.dark {
   color-scheme: dark;
-  --color-cream: #0d1220;   /* page background */
+  --color-cream: #0d1220;   /* soft panels */
+  --color-page: #0d1220;    /* page background */
+  --color-line: #2a3450;    /* borders */
   --color-ink: #e8ebf2;     /* main text */
   --color-muted: #a1a9ba;   /* secondary text */
   --color-blush: #1a2236;   /* soft panels */

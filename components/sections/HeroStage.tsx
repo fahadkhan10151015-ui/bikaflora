@@ -29,6 +29,7 @@ export default function HeroStage({ slides, active, firstOnPhones = false }: { s
     let tiltX = 0, tiltY = 0, targetX = 0, targetY = 0;
 
     const onMove = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse") return; // a finger on a phone must not tilt the bouquet
       const r = el.getBoundingClientRect();
       targetY = ((e.clientX - r.left) / r.width - 0.5) * 16;
       targetX = -((e.clientY - r.top) / r.height - 0.5) * 12;
@@ -110,10 +111,10 @@ export default function HeroStage({ slides, active, firstOnPhones = false }: { s
 
       {/* bouquet in 3D */}
       <div className="absolute inset-0 z-20 [perspective:1200px] pointer-events-none">
-        <div className="absolute inset-[10%] hero-float" style={{ transform: "rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg))", transformStyle: "preserve-3d" }}>
+        <div className="absolute inset-[10%] hero-float hero-tilt">
           {slides.map((sl, i) => (
             <FillImage key={sl.image} src={sl.image} alt={sl.alt} w={500} h={500} quality={70} sizes={HERO_BOUQUET_SIZES} loading={i === 0 ? "eager" : undefined}
-              className={`object-contain drop-shadow-[0_30px_40px_rgba(5,10,25,.6)] transition-all duration-1000 ${i === active ? "opacity-100 [transform:rotateY(0deg)_scale(1)]" : "opacity-0 [transform:rotateY(90deg)_scale(.9)]"} ${i === 0 && active === -1 && firstOnPhones ? "max-md:!opacity-100 max-md:![transform:rotateY(0deg)_scale(1)]" : ""}`} />
+              className={`object-contain drop-shadow-[0_30px_40px_rgba(5,10,25,.6)] [backface-visibility:hidden] transition-[opacity,transform] duration-1000 ${i === active ? "opacity-100 [transform:rotateY(0deg)_scale(1)]" : "opacity-0 [transform:rotateY(90deg)_scale(.9)] max-md:[transform:scale(.96)]"} ${i === 0 && active === -1 && firstOnPhones ? "max-md:!opacity-100 max-md:![transform:none]" : ""}`} />
           ))}
         </div>
       </div>
