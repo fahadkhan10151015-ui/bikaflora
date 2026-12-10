@@ -19,7 +19,7 @@ export const siteImages = {
 
 /** Tiny (about 1 KB) version of the first hero background for phones. It sits behind dark gradients as soft city lights.
  *  Being this small, Chrome does not count it as the LCP picture, so the bouquet photo stays the LCP (fast). */
-export const HERO_BG_MOBILE = (src: string) => `/_next/image?url=${encodeURIComponent(src)}&w=128&q=75`;
+export const HERO_BG_MOBILE = (src: string) => `/_img/128${src.replace(/\.(webp|jpe?g|png|avif)$/i, "")}.webp`;
 
 /** The hero bouquet is about 300px wide on phones and up to 450px on desktop, so phones get a ~640px file instead of 1080px. */
 export const HERO_BOUQUET_SIZES = "(max-width: 767px) 300px, 450px";

@@ -9,7 +9,10 @@ const adminRedirects = (siteConfig.redirects?.list ?? [])
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   images: {
-    formats: ["image/avif", "image/webp"],
+    // Photos are resized at build time (scripts/build-images.mjs) and served as static WebP files,
+    // so the site never uses Vercel's image service (Hobby plan: 5,000 transformations a month).
+    loader: "custom",
+    loaderFile: "./lib/image-loader.ts",
     // Photos uploaded in the admin panel are stored in Supabase Storage.
     remotePatterns: [{ protocol: "https", hostname: "*.supabase.co", pathname: "/storage/v1/object/public/**" }],
     qualities: [60, 70, 75, 80], // 75 for photos: sharp and small (under 100 KB)

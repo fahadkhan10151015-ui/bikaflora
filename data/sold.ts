@@ -53,6 +53,10 @@ const base: Record<string, number> = {
   "red-rose-convocation-bouquet": 25,
   // New arrival (4 Dec 2026)
   "cappuccino-elegance-19-roses": 29,
+  "graduation-teddy-bear-bouquet": 21,
+  "diamond-red-rose-heart-box": 17,
+  "nude-blossom-rose-heart-box": 14,
+  "dairy-milk-chocolate-bouquet": 26,
 };
 
 export const sold: Record<string, number> = { ...base };
