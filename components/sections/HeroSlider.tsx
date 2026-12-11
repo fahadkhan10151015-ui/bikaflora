@@ -185,7 +185,7 @@ export default function HeroSlider() {
   const s = isVideo ? videoSlide : slides[active - 1];
 
   return (
-    <section className={`relative overflow-hidden bg-cream text-ink ${changed ? "" : "hero-first"}`} aria-roledescription="carousel" aria-label="Featured bouquets"
+    <section className={`relative overflow-hidden bg-deep text-white ${changed ? "" : "hero-first"}`} aria-roledescription="carousel" aria-label="Featured bouquets"
       onTouchStart={(e) => (touchX.current = e.touches[0].clientX)}
       onTouchEnd={(e) => {
         if (touchX.current === null) return;
@@ -223,56 +223,56 @@ export default function HeroSlider() {
             className="absolute inset-0 w-full h-full object-cover object-center lg:object-[center_18%]" />
         )}
       </div>
-      <div className={`absolute inset-0 transition-opacity duration-700 ${isVideo ? "max-lg:opacity-0 bg-[linear-gradient(to_right,rgba(255,249,245,.94)_0%,rgba(255,249,245,.75)_34%,rgba(255,249,245,0)_60%)]" : "bg-[linear-gradient(to_right,rgba(255,249,245,.96)_0%,rgba(255,249,245,.82)_45%,rgba(255,249,245,.25)_100%)]"}`} />
-      <div className={`absolute inset-0 transition-opacity duration-700 ${isVideo ? "bg-[linear-gradient(to_top,rgba(255,249,245,.96)_0%,rgba(255,249,245,.75)_36%,rgba(255,249,245,0)_60%)] lg:bg-none" : "bg-[linear-gradient(to_top,rgba(255,249,245,.9)_0%,rgba(255,249,245,0)_45%,rgba(255,249,245,.35)_100%)]"}`} />
-      {!isVideo && <div className="absolute -top-32 -left-32 w-[480px] h-[480px] rounded-full bg-petal/30 blur-3xl" />}
+      <div className={`absolute inset-0 transition-opacity duration-700 ${isVideo ? "max-lg:opacity-0 bg-[linear-gradient(to_right,rgba(16,23,42,.82)_0%,rgba(16,23,42,.55)_32%,rgba(16,23,42,0)_58%)]" : "bg-gradient-to-r from-deep/95 via-deep/65 to-deep/15"}`} />
+      <div className={`absolute inset-0 transition-opacity duration-700 ${isVideo ? "bg-[linear-gradient(to_top,rgba(16,23,42,.9)_0%,rgba(16,23,42,.6)_34%,rgba(16,23,42,0)_58%)] lg:bg-none" : "bg-gradient-to-t from-deep/80 via-transparent to-deep/30"}`} />
+      {!isVideo && <div className="absolute -top-32 -left-32 w-[480px] h-[480px] rounded-full bg-petal/10 blur-3xl" />}
       {!isVideo && <Petals />}
 
       {/* arrows */}
-      <button onClick={() => go(-1)} aria-label="Previous slide" className="hidden md:grid absolute left-4 top-1/2 -translate-y-1/2 z-10 w-12 h-12 rounded-full bg-white/85 border border-blush-2 text-ink shadow-sm place-items-center hover:bg-white transition"><ChevronLeft className="w-6 h-6" /></button>
-      <button onClick={() => go(1)} aria-label="Next slide" className="hidden md:grid absolute right-4 top-1/2 -translate-y-1/2 z-10 w-12 h-12 rounded-full bg-white/85 border border-blush-2 text-ink shadow-sm place-items-center hover:bg-white transition"><ChevronRight className="w-6 h-6" /></button>
+      <button onClick={() => go(-1)} aria-label="Previous slide" className="hidden md:grid absolute left-4 top-1/2 -translate-y-1/2 z-10 w-12 h-12 rounded-full bg-white/10 border border-white/25 place-items-center hover:bg-white/20 transition"><ChevronLeft className="w-6 h-6" /></button>
+      <button onClick={() => go(1)} aria-label="Next slide" className="hidden md:grid absolute right-4 top-1/2 -translate-y-1/2 z-10 w-12 h-12 rounded-full bg-white/10 border border-white/25 place-items-center hover:bg-white/20 transition"><ChevronRight className="w-6 h-6" /></button>
 
       <div className="relative container-x pt-8 pb-14 lg:py-16 grid lg:grid-cols-2 gap-6 lg:gap-8 items-center">
       <div className="max-w-2xl order-2 lg:order-1 text-center lg:text-left">
-        <div className="inline-flex items-center gap-2 bg-white/85 border border-blush-2 shadow-sm rounded-full px-4 py-1.5 text-xs font-semibold">
-          <Sparkles className="w-4 h-4 text-gold-deep" /> Same-day flower delivery in KL & Selangor
+        <div className="inline-flex items-center gap-2 bg-deep/45 border border-white/25 rounded-full px-4 py-1.5 text-xs font-semibold">
+          <Sparkles className="w-4 h-4 text-gold" /> Same-day flower delivery in KL & Selangor
         </div>
 
-        <div key={active} className={`hero-text-in ${isVideo ? "max-md:hidden [text-shadow:0_1px_12px_rgba(255,249,245,.9)]" : ""}`} aria-live="polite">
-          <p className="mt-6 text-sm uppercase tracking-[0.25em] text-gold-deep font-semibold">{s.eyebrow}</p>
+        <div key={active} className={`hero-text-in ${isVideo ? "max-md:hidden [text-shadow:0_2px_16px_rgba(16,23,42,.75)]" : ""}`} aria-live="polite">
+          <p className="mt-6 text-sm uppercase tracking-[0.25em] text-gold font-semibold">{s.eyebrow}</p>
           <h1 className="mt-3 font-serif text-[2.6rem] sm:text-6xl xl:text-7xl font-semibold leading-[1.05]">
-            {s.title[0]} <span className="block italic text-gold-deep">{s.title[1]}</span>
+            {s.title[0]} <span className="block italic text-petal">{s.title[1]}</span>
           </h1>
-          <p className="mt-5 text-lg md:text-xl text-ink/75 leading-relaxed max-w-xl mx-auto lg:mx-0">{s.text}</p>
+          <p className="mt-5 text-lg md:text-xl text-white/85 leading-relaxed max-w-xl mx-auto lg:mx-0">{s.text}</p>
         </div>
 
         {/* Phones, before the page script runs: the same text the first photo slide shows (no jump when it takes over). */}
         {isVideo && (
           <div className="md:hidden" aria-hidden="true">
-            <p className="mt-6 text-sm uppercase tracking-[0.25em] text-gold-deep font-semibold">{slides[0].eyebrow}</p>
+            <p className="mt-6 text-sm uppercase tracking-[0.25em] text-gold font-semibold">{slides[0].eyebrow}</p>
             <p className="mt-3 font-serif text-[2.6rem] sm:text-6xl xl:text-7xl font-semibold leading-[1.05]">
-              {slides[0].title[0]} <span className="block italic text-gold-deep">{slides[0].title[1]}</span>
+              {slides[0].title[0]} <span className="block italic text-petal">{slides[0].title[1]}</span>
             </p>
-            <p className="mt-5 text-lg md:text-xl text-ink/75 leading-relaxed max-w-xl mx-auto lg:mx-0">{slides[0].text}</p>
+            <p className="mt-5 text-lg md:text-xl text-white/85 leading-relaxed max-w-xl mx-auto lg:mx-0">{slides[0].text}</p>
           </div>
         )}
         <div className="mt-8 flex flex-wrap gap-3 justify-center lg:justify-start">
-          <Link href="/shop" className="btn btn-primary !px-7 !py-4">Shop Bouquets <ArrowRight className="w-4 h-4" /></Link>
+          <Link href="/shop" className="btn bg-white text-brand hover:bg-blush !px-7 !py-4">Shop Bouquets <ArrowRight className="w-4 h-4" /></Link>
           <WhatsAppButton label="Order on WhatsApp" className="btn btn-wa !px-7 !py-4 shadow-xl shadow-wa/30" />
         </div>
 
         {/* slide controls */}
         <div className="mt-8 flex items-center gap-2 justify-center lg:justify-start">
-          <button onClick={() => go(-1)} aria-label="Previous slide" className="md:hidden w-8 h-8 rounded-full bg-white border border-blush-2 grid place-items-center mr-1"><ChevronLeft className="w-4 h-4" /></button>
+          <button onClick={() => go(-1)} aria-label="Previous slide" className="md:hidden w-8 h-8 rounded-full bg-white/10 grid place-items-center mr-1"><ChevronLeft className="w-4 h-4" /></button>
           <div className="flex items-center gap-2" role="tablist" aria-label="Featured bouquets">
           {["How we make a bouquet", ...slides.map((sl) => sl.alt)].map((label, i) => (
             <button key={label} role="tab" aria-selected={i === active} aria-label={`Show ${label}`} onClick={() => setActive(i)}
-              className={`relative h-1.5 rounded-full overflow-hidden transition-all ${i === 0 ? "max-md:hidden " : ""}${i === active ? "w-14 bg-ink/15" : "w-6 bg-ink/15 hover:bg-ink/25"}`}>
+              className={`relative h-1.5 rounded-full overflow-hidden transition-all ${i === 0 ? "max-md:hidden " : ""}${i === active ? "w-14 bg-white/25" : "w-6 bg-white/25 hover:bg-white/40"}`}>
               {i === active && <span key={`${active}-${paused}`} className={`absolute inset-y-0 left-0 bg-gold ${paused ? "w-full" : "hero-progress"}`} style={{ animationDuration: `${isVideo ? VIDEO_LEN : DURATION}ms` }} />}
             </button>
           ))}
           </div>
-          <button onClick={() => go(1)} aria-label="Next slide" className="md:hidden w-8 h-8 rounded-full bg-white border border-blush-2 grid place-items-center ml-1"><ChevronRight className="w-4 h-4" /></button>
+          <button onClick={() => go(1)} aria-label="Next slide" className="md:hidden w-8 h-8 rounded-full bg-white/10 grid place-items-center ml-1"><ChevronRight className="w-4 h-4" /></button>
         </div>
       </div>
       <div className={`order-1 lg:order-2 transition-opacity duration-700 ${isVideo ? "md:opacity-0 md:pointer-events-none" : "opacity-100"}`}>

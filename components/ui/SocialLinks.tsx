@@ -16,7 +16,7 @@ export default function SocialLinks({ variant = "icons", className = "" }: { var
       <div className={`flex items-center gap-2.5 ${className}`}>
         {links.map((l) => (
           <a key={l.name} href={l.url} target="_blank" rel="noopener" aria-label={`BikaFlora on ${names[l.name]}`} title={names[l.name]}
-            className="w-10 h-10 rounded-full bg-white border border-blush-2 text-brand grid place-items-center hover:bg-brand hover:text-white transition">
+            className="w-10 h-10 rounded-full bg-white/10 border border-white/15 grid place-items-center hover:bg-white hover:text-brand transition">
             <span className="w-[18px] h-[18px]">{icons[l.name]}</span>
           </a>
         ))}
