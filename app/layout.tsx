@@ -6,6 +6,7 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import FloatingWhatsApp from "@/components/whatsapp/FloatingWhatsApp";
 import BackToTop from "@/components/ui/BackToTop";
+import MobileNav from "@/components/layout/MobileNav";
 import WaTracker from "@/components/analytics/WaTracker";
 import { AuthProvider } from "@/components/auth/AuthProvider";
 import { WhatsAppChooserProvider } from "@/components/whatsapp/WhatsAppChooser";
@@ -52,6 +53,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <Footer />
               <FloatingWhatsApp />
               <BackToTop />
+              <MobileNav />
               <OrderListDrawer />
               <ChatBot />
               <WaTracker />

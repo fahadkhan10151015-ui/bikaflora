@@ -44,6 +44,7 @@ export let footerShopLinks: NavLink[] = [
   { href: "/category/graduation-bouquets", label: "Graduation Bouquets" },
   { href: "/category/chocolate-flower-bouquets", label: "Ferrero & Chocolate Bouquets" },
   { href: "/category/below-100", label: "Bouquets Below RM100" },
+  { href: "/category/below-50", label: "Bouquets Under RM50" },
   { href: "/category/crochet-bouquets", label: "Crochet Bouquets" },
 ];
 

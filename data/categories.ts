@@ -82,6 +82,16 @@ export const allCategories: Category[] = [
     content: [{ heading: "Small budget, big smile", body: "Mini bouquets, single roses and crochet flowers all under RM100, wrapped with the same care as our premium range." }],
   },
   {
+    slug: "below-50",
+    name: "Below RM50 Bouquet",
+    short: "Cute bouquets under RM50",
+    image: "https://nmbyvevxdrlgxjepxtuh.supabase.co/storage/v1/object/public/site-media/products/velvet-romance-6-roses-bouquet/pink-maroon-soap-rose-bouquet-under-rm50.webp",
+    seoTitle: "Bouquet Under RM50 KL | Cheap Soap Rose Bouquets | BikaFlora",
+    seoDescription: "Bouquets under RM50 in KL and Selangor: handmade soap rose bouquets from RM47 with same-day delivery.",
+    intro: "Small price, big smile. Handmade soap rose bouquets under RM50.",
+    content: [{ heading: "Bouquets under RM50", body: "Pretty soap rose bouquets for friends, classmates and small surprises, all under RM50." }],
+  },
+  {
     slug: "crochet-bouquets",
     name: "Crochet Bouquet",
     short: "Handmade flowers that last forever",

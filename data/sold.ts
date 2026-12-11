@@ -57,6 +57,9 @@ const base: Record<string, number> = {
   "diamond-red-rose-heart-box": 17,
   "nude-blossom-rose-heart-box": 14,
   "dairy-milk-chocolate-bouquet": 26,
+  "rosebella-15-red-roses-bouquet": 12,
+  "velvet-romance-6-roses-bouquet": 18,
+  "blush-blue-6-roses-bouquet": 15,
 };
 
 export const sold: Record<string, number> = { ...base };

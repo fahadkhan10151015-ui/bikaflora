@@ -14,7 +14,7 @@ export default function BackToTop() {
     return () => window.removeEventListener("scroll", on);
   }, []);
   // Product pages have a bottom order bar on mobile instead of the WhatsApp button.
-  const pos = path.startsWith("/product/") ? "bottom-24 lg:bottom-6" : "bottom-[76px] sm:bottom-[84px]";
+  const pos = path.startsWith("/product/") ? "bottom-24 lg:bottom-6" : "bottom-[88px] md:bottom-[84px]";
   return (
     <button
       type="button"

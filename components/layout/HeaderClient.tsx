@@ -1,7 +1,7 @@
 "use client";
 import { menuLinks } from "@/lib/site";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Menu, X, User, ChevronDown, MapPin, ArrowRight } from "lucide-react";
 import Logo from "@/components/layout/Logo";
 import { useAuth, displayName } from "@/components/auth/AuthProvider";
@@ -20,6 +20,12 @@ export type NavItem = { slug: string; name: string; short?: string };
 /** Header (browser part). Categories and areas come from the server, so the product data is not sent to the browser. */
 export default function HeaderClient({ categories, topAreas }: { categories: NavItem[]; topAreas: NavItem[] }) {
   const [open, setOpen] = useState(false);
+  // The bottom bar on phones has a Menu button that opens this menu.
+  useEffect(() => {
+    const show = () => { setOpen(true); window.scrollTo({ top: 0, behavior: "smooth" }); };
+    window.addEventListener("bf:open-menu", show);
+    return () => window.removeEventListener("bf:open-menu", show);
+  }, []);
   const { user } = useAuth();
   return (
     <header className="sticky top-0 z-40">

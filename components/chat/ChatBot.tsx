@@ -67,7 +67,7 @@ export default function ChatBot() {
   }
 
   // Product pages have a sticky order bar at the bottom on mobile, so lift the button there.
-  const lift = path.startsWith("/product/") ? "hidden lg:flex bottom-5" : "flex bottom-4 sm:bottom-5";
+  const lift = path.startsWith("/product/") ? "hidden lg:flex bottom-5" : "flex bottom-[88px] md:bottom-5";
 
   return (
     <>

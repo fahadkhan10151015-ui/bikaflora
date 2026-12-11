@@ -22,7 +22,7 @@ export default function ProductCard({ p, priority = false }: { p: CardItem; prio
             <Photo src={second} alt={`${p.name} bouquet by BikaFlora, another view`} w={320} h={320} sizes="(max-width: 639px) 47vw, (max-width: 1023px) 31vw, 290px" quality={70}
               className="hidden [@media(hover:hover)]:block opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
           )}
-          {p.badge && <span className="absolute top-2 left-2 sm:top-3 sm:left-3 glass text-brand text-[10px] sm:text-xs font-semibold px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full">{p.badge}</span>}
+          {p.badge && <span className="absolute top-2 left-2 sm:top-3 sm:left-3 badge-new text-[10px] sm:text-xs font-semibold px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full shadow-sm">{p.badge}</span>}
           {p.compareAt && <span className="absolute top-2 right-2 sm:top-3 sm:right-3 bg-petal text-deep text-[10px] sm:text-[11px] font-bold px-1.5 sm:px-2 py-0.5 sm:py-1 rounded-full">-{Math.round((1 - p.price / p.compareAt) * 100)}%</span>}
         </Link>
         <HeartButton slug={p.slug} name={p.name} className="absolute bottom-2 right-2 sm:bottom-3 sm:right-3 w-8 h-8 sm:w-10 sm:h-10 z-10" />
