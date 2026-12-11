@@ -78,15 +78,15 @@ export default function HeroStage({ slides, active, firstOnPhones = false }: { s
   return (
     <div ref={stage} className="relative w-full max-w-[560px] aspect-square mx-auto" style={{ containerType: "inline-size" }}>
       {/* glowing halo */}
-      <div className="absolute inset-[14%] rounded-full bg-[radial-gradient(circle_at_40%_35%,#fff8f5_0%,#f6cdd8_38%,#2b3b62_72%,transparent_74%)] opacity-90" />
+      <div className="absolute inset-[14%] rounded-full bg-[radial-gradient(circle_at_40%_35%,#ffffff_0%,#fbe3ea_45%,#f3c9d6_70%,transparent_72%)] opacity-95" />
       <div className="absolute inset-[9%] rounded-full border border-gold/40" />
-      <div className="absolute inset-[3%] rounded-full border border-white/10" />
+      <div className="absolute inset-[3%] rounded-full border border-gold/20" />
 
       {/* rotating text ring */}
       <div className="absolute inset-0 hero-ring">
       <svg viewBox="0 0 200 200" className="absolute inset-0 w-full h-full">
         <defs><path id="hero-ring" d="M100,100 m-90,0 a90,90 0 1,1 180,0 a90,90 0 1,1 -180,0" /></defs>
-        <text fill="#e2c98f" fontSize="7" letterSpacing="3">
+        <text fill="#9a7633" fontSize="7" letterSpacing="3">
           <textPath href="#hero-ring" textLength="560" lengthAdjust="spacing">{RING_TEXT}</textPath>
         </text>
       </svg>
@@ -100,7 +100,7 @@ export default function HeroStage({ slides, active, firstOnPhones = false }: { s
       {/* orbiting flowers: the same kinds of flowers as in the bouquet on show */}
       {Array.from({ length: slots }, (_, i) => (
         <div key={i} ref={(n) => { orbit.current[i] = n; }}
-          className="hero-orbiter absolute left-1/2 top-[55%] w-[14%] aspect-square will-change-transform drop-shadow-[0_10px_14px_rgba(0,0,0,.35)]">
+          className="hero-orbiter absolute left-1/2 top-[55%] w-[14%] aspect-square will-change-transform drop-shadow-[0_8px_12px_rgba(120,60,80,.25)]">
           {slides.map((sl, si) => (
             <div key={si} className={`absolute inset-0 transition-opacity duration-700 [&>svg]:w-full [&>svg]:h-full ${si === active ? "opacity-100" : "opacity-0"}`}>
               {sl.orbiters[i % sl.orbiters.length]}
@@ -114,7 +114,7 @@ export default function HeroStage({ slides, active, firstOnPhones = false }: { s
         <div className="absolute inset-[10%] hero-float hero-tilt">
           {slides.map((sl, i) => (
             <FillImage key={sl.image} src={sl.image} alt={sl.alt} w={500} h={500} quality={70} sizes={HERO_BOUQUET_SIZES} loading={i === 0 ? "eager" : undefined}
-              className={`object-contain drop-shadow-[0_30px_40px_rgba(5,10,25,.6)] [backface-visibility:hidden] transition-[opacity,transform] duration-1000 ${i === active ? "opacity-100 [transform:rotateY(0deg)_scale(1)]" : "opacity-0 [transform:rotateY(90deg)_scale(.9)] max-md:[transform:scale(.96)]"} ${i === 0 && active === -1 && firstOnPhones ? "max-md:!opacity-100 max-md:![transform:none]" : ""}`} />
+              className={`object-contain drop-shadow-[0_24px_32px_rgba(120,60,80,.30)] [backface-visibility:hidden] transition-[opacity,transform] duration-1000 ${i === active ? "opacity-100 [transform:rotateY(0deg)_scale(1)]" : "opacity-0 [transform:rotateY(90deg)_scale(.9)] max-md:[transform:scale(.96)]"} ${i === 0 && active === -1 && firstOnPhones ? "max-md:!opacity-100 max-md:![transform:none]" : ""}`} />
           ))}
         </div>
       </div>

@@ -11,10 +11,10 @@
 @font-face{font-family:'Cormorant Fallback';src:local('Times New Roman'),local('Times'),local('Liberation Serif'),local('Noto Serif');size-adjust:95.78%;ascent-override:96.48%;descent-override:29.97%;line-gap-override:0%}
 
 @theme {
-  /* Rose Blush theme: light pastel pink and cream, berry accents, plum for dark bands, gold details */
-  --color-deep: #4a1d33;        /* plum: hero, footer and top bar */
-  --color-brand: #b03d66;       /* berry rose: buttons and links (white text 5:1) */
-  --color-brand-dark: #8c2f51;
+  /* Light theme: white, cream and soft pink, navy buttons and text, gold details */
+  --color-deep: #10172a;        /* navy for the few dark cards */
+  --color-brand: #1f2a44;       /* navy buttons and links */
+  --color-brand-dark: #151d31;
   --color-petal: #f6bfcd;
   --color-blush: #fdeff3;       /* soft pink panels */
   --color-blush-2: #f3dfe6;     /* light pink borders */
@@ -24,8 +24,8 @@
   --color-sage: #7e9c86;
   --color-gold: #c9a45c;
   --color-gold-deep: #866428; /* gold for small text on white (5:1 contrast) */
-  --color-ink: #2b1f27;
-  --color-muted: #6e6168;
+  --color-ink: #1c2233;
+  --color-muted: #626a7a;
   --color-wa: #168043; /* deeper WhatsApp green: white text readable (5:1) */
   --font-serif: "Cormorant Garamond", "Cormorant Fallback", Georgia, "Times New Roman", serif;
   --font-sans: "Jost", "Jost Fallback", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -37,14 +37,14 @@ h1, h2, h3, .font-serif { font-family: var(--font-serif); font-weight: 600; lett
 
 .container-x { width: 100%; max-width: 1240px; margin-inline: auto; padding-inline: 1.25rem; }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; border-radius: 9999px; padding: .8rem 1.4rem; font-weight: 600; font-size: .95rem; transition: all .2s ease; }
-.btn-primary { background: linear-gradient(135deg, #d3668b, var(--color-brand) 55%, var(--color-brand-dark)); color: #fff; box-shadow: 0 10px 22px -10px rgba(176,61,102,.55); }
-.btn-primary:hover { transform: translateY(-1px); box-shadow: 0 14px 28px -12px rgba(176,61,102,.6); filter: brightness(1.05); }
+.btn-primary { background: linear-gradient(135deg, #34456b, var(--color-brand) 55%, var(--color-deep)); color: #fff; box-shadow: 0 10px 22px -12px rgba(31,42,68,.55); }
+.btn-primary:hover { transform: translateY(-1px); box-shadow: 0 14px 28px -12px rgba(31,42,68,.6); filter: brightness(1.08); }
 .btn-wa { background: var(--color-wa); color: #fff; }
 .btn-wa:hover { filter: brightness(.93); }
 .btn-outline { border: 1.5px solid var(--color-brand); color: var(--color-brand); background: #fff; }
 .btn-outline:hover { background: var(--color-blush); border-color: var(--color-gold); }
 .input { width: 100%; border: 1px solid #e6e1d8; background: #fff; border-radius: .8rem; padding: .75rem 1rem; font-size: .95rem; outline: none; }
-.input:focus { border-color: var(--color-brand); box-shadow: 0 0 0 3px rgba(176,61,102,.15); }
+.input:focus { border-color: var(--color-brand); box-shadow: 0 0 0 3px rgba(31,42,68,.15); }
 .label { display:block; font-size:.85rem; font-weight:600; margin-bottom:.35rem; color: var(--color-ink); }
 .eyebrow { text-transform: uppercase; letter-spacing: .28em; font-size: .7rem; font-weight: 500; color: var(--color-gold-deep); }
 /* on dark sections keep the bright gold */
@@ -71,7 +71,7 @@ h1, h2, h3, .font-serif { font-family: var(--font-serif); font-weight: 600; lett
 .reveal-in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
 .home-card { transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease; }
-.home-card:hover { transform: translateY(-6px); box-shadow: 0 22px 45px -20px rgba(176,61,102,.30); border-color: var(--color-gold, #c9a45c); }
+.home-card:hover { transform: translateY(-6px); box-shadow: 0 22px 45px -20px rgba(31,42,68,.30); border-color: var(--color-gold, #c9a45c); }
 .home-card-bar { position: absolute; left: 0; top: 0; height: 4px; width: 100%; background: linear-gradient(90deg, var(--color-gold, #c9a45c), #f0b4c4, var(--color-gold, #c9a45c)); transform: scaleX(0); transform-origin: left; transition: transform .6s ease; }
 .home-card:hover .home-card-bar, .reveal-in .home-card-bar { transform: scaleX(1); }
 .home-card-glow { position: absolute; right: -60px; top: -60px; width: 180px; height: 180px; border-radius: 999px; background: radial-gradient(circle, rgba(240,180,196,.35), transparent 70%); transition: transform .6s ease; pointer-events: none; }
@@ -125,7 +125,7 @@ h1, h2, h3, .font-serif { font-family: var(--font-serif); font-weight: 600; lett
 @keyframes slide-in { from { transform: translateX(100%) } to { transform: none } }
 .animate-slide-in { animation: slide-in .28s ease-out }
 .tilt { transform-style: preserve-3d; transition: transform .35s ease, box-shadow .35s ease; }
-.tilt:hover { transform: translateY(-4px); box-shadow: 0 20px 40px -22px rgba(176,61,102,.35); border-color: #e9b8c8; }
+.tilt:hover { transform: translateY(-4px); box-shadow: 0 20px 40px -22px rgba(31,42,68,.30); border-color: var(--color-gold); }
 .glass { background: rgba(255,255,255,.72); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
 
 /* ---------- 3D hero stage ---------- */
@@ -169,10 +169,10 @@ h1, h2, h3, .font-serif { font-family: var(--font-serif); font-weight: 600; lett
 @keyframes craft-badge-photo { 0%,63% { opacity: 0; transform: translateY(-12px) } 67%,92% { opacity: 1; transform: none } 100% { opacity: 0 } }
 @keyframes craft-badge-van { 0%,76% { opacity: 0; transform: translateX(40px) } 81%,94% { opacity: 1; transform: none } 100% { opacity: 0; transform: translateX(-40px) } }
 .craft-step-1 { animation-name: craft-s1 } .craft-step-2 { animation-name: craft-s2 } .craft-step-3 { animation-name: craft-s3 } .craft-step-4 { animation-name: craft-s4 }
-@keyframes craft-s1 { 0%,32% { background: #fff; border-color: var(--color-blush-2); box-shadow: 0 10px 30px -15px rgba(176,61,102,.22) } 36%,100% { background: transparent; border-color: transparent; box-shadow: none } }
-@keyframes craft-s2 { 0%,34%,62%,100% { background: transparent; border-color: transparent; box-shadow: none } 38%,58% { background: #fff; border-color: var(--color-blush-2); box-shadow: 0 10px 30px -15px rgba(176,61,102,.22) } }
-@keyframes craft-s3 { 0%,60%,78%,100% { background: transparent; border-color: transparent; box-shadow: none } 63%,75% { background: #fff; border-color: var(--color-blush-2); box-shadow: 0 10px 30px -15px rgba(176,61,102,.22) } }
-@keyframes craft-s4 { 0%,76% { background: transparent; border-color: transparent; box-shadow: none } 80%,96% { background: #fff; border-color: var(--color-blush-2); box-shadow: 0 10px 30px -15px rgba(176,61,102,.22) } 100% { background: transparent; border-color: transparent } }
+@keyframes craft-s1 { 0%,32% { background: #fff; border-color: var(--color-blush-2); box-shadow: 0 10px 30px -15px rgba(31,42,68,.22) } 36%,100% { background: transparent; border-color: transparent; box-shadow: none } }
+@keyframes craft-s2 { 0%,34%,62%,100% { background: transparent; border-color: transparent; box-shadow: none } 38%,58% { background: #fff; border-color: var(--color-blush-2); box-shadow: 0 10px 30px -15px rgba(31,42,68,.22) } }
+@keyframes craft-s3 { 0%,60%,78%,100% { background: transparent; border-color: transparent; box-shadow: none } 63%,75% { background: #fff; border-color: var(--color-blush-2); box-shadow: 0 10px 30px -15px rgba(31,42,68,.22) } }
+@keyframes craft-s4 { 0%,76% { background: transparent; border-color: transparent; box-shadow: none } 80%,96% { background: #fff; border-color: var(--color-blush-2); box-shadow: 0 10px 30px -15px rgba(31,42,68,.22) } 100% { background: transparent; border-color: transparent } }
 @media (prefers-reduced-motion: reduce) { .craft * { animation: none !important } }
 
 /* Scrolling announcement bar */
@@ -328,7 +328,7 @@ html.dark body { background: var(--color-page); }
 html.dark .badge-new { background: rgba(255,255,255,.08); color: #fff; border-color: rgba(201,164,92,.4); }
 
 /* Rose Blush details */
-header.sticky, header { box-shadow: 0 1px 0 rgba(176,61,102,.08); }
+header.sticky, header { box-shadow: 0 1px 0 rgba(31,42,68,.08); }
 .section-blush { background: linear-gradient(180deg, var(--color-blush), #fff); }
 .price-tag { color: var(--color-brand); }
 .chip-soft { background: var(--color-blush); color: var(--color-brand-dark); border: 1px solid var(--color-blush-2); }
