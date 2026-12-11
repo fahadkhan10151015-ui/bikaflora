@@ -52,7 +52,7 @@ async function remoteUrls() {
   for (const f of await fs.readdir(path.join(ROOT, "data"))) {
     if (!/\.(ts|json)$/.test(f)) continue;
     const t = await fs.readFile(path.join(ROOT, "data", f), "utf8");
-    for (const m of t.matchAll(/https:\/\/[a-z0-9]+\.supabase\.co\/storage\/v1\/object\/public\/[^"'\s)\\]+\.(?:webp|jpe?g|png|avif)/gi)) found.add(m[0]);
+    for (const m of t.matchAll(/https:\/\/[a-z0-9]+\.supabase\.co\/storage\/v1\/object\/public\/[^"'\s)\\?]+\.(?:webp|jpe?g|png|avif)/gi)) found.add(m[0]);
   }
   return [...found];
 }

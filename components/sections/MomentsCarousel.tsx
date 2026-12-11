@@ -100,7 +100,7 @@ export default function MomentsCarousel() {
             pointerEvents: show ? ("auto" as const) : ("none" as const),
           };
           const card = (
-            <div className={`relative w-full h-full rounded-[22px] overflow-hidden bg-deep transition-shadow duration-700 ${center ? "ring-4 ring-gold/80 shadow-[0_30px_70px_-20px_rgba(16,23,42,.55)]" : "shadow-[0_20px_50px_-25px_rgba(16,23,42,.45)]"}`}>
+            <div className={`relative w-full h-full rounded-[22px] overflow-hidden bg-deep transition-shadow duration-700 ${center ? "ring-4 ring-gold/80 shadow-[0_30px_70px_-20px_rgba(74,29,51,.55)]" : "shadow-[0_20px_50px_-25px_rgba(74,29,51,.45)]"}`}>
               <FillImage src={`/images/moments/${m.img}.webp`} alt={m.title} w={330} h={460} draggable={false}
                 className={`object-cover transition duration-700 ${center ? "" : "saturate-[.75] brightness-[.92]"}`} />
               <div className={`absolute inset-0 transition duration-700 ${center ? "bg-gradient-to-t from-deep/90 via-deep/10 to-transparent" : "bg-gradient-to-t from-deep/80 via-white/10 to-white/25"}`} />

@@ -34,7 +34,7 @@ export default function MobileNav() {
       {/* Space so the bar never covers the end of the page */}
       <div className="md:hidden h-[76px]" aria-hidden="true" />
       <nav aria-label="Quick links"
-        className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur border-t border-blush-2 shadow-[0_-6px_24px_-12px_rgba(16,23,42,.25)] pb-[env(safe-area-inset-bottom)]">
+        className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur border-t border-blush-2 shadow-[0_-6px_24px_-12px_rgba(74,29,51,.25)] pb-[env(safe-area-inset-bottom)]">
         <div className="grid grid-cols-5 h-16 items-end">
           <button type="button" className={`${item} h-full`} onClick={() => window.dispatchEvent(new Event("bf:open-menu"))} aria-label="Open menu">
             <Menu className="w-6 h-6" /><span>Menu</span>

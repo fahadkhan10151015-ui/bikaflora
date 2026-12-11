@@ -223,8 +223,8 @@ export default function HeroSlider() {
             className="absolute inset-0 w-full h-full object-cover object-center lg:object-[center_18%]" />
         )}
       </div>
-      <div className={`absolute inset-0 transition-opacity duration-700 ${isVideo ? "max-lg:opacity-0 bg-[linear-gradient(to_right,rgba(16,23,42,.82)_0%,rgba(16,23,42,.55)_32%,rgba(16,23,42,0)_58%)]" : "bg-gradient-to-r from-deep/95 via-deep/65 to-deep/15"}`} />
-      <div className={`absolute inset-0 transition-opacity duration-700 ${isVideo ? "bg-[linear-gradient(to_top,rgba(16,23,42,.9)_0%,rgba(16,23,42,.6)_34%,rgba(16,23,42,0)_58%)] lg:bg-none" : "bg-gradient-to-t from-deep/80 via-transparent to-deep/30"}`} />
+      <div className={`absolute inset-0 transition-opacity duration-700 ${isVideo ? "max-lg:opacity-0 bg-[linear-gradient(to_right,rgba(74,29,51,.82)_0%,rgba(74,29,51,.55)_32%,rgba(74,29,51,0)_58%)]" : "bg-gradient-to-r from-deep/95 via-deep/65 to-deep/15"}`} />
+      <div className={`absolute inset-0 transition-opacity duration-700 ${isVideo ? "bg-[linear-gradient(to_top,rgba(74,29,51,.9)_0%,rgba(74,29,51,.6)_34%,rgba(74,29,51,0)_58%)] lg:bg-none" : "bg-gradient-to-t from-deep/80 via-transparent to-deep/30"}`} />
       {!isVideo && <div className="absolute -top-32 -left-32 w-[480px] h-[480px] rounded-full bg-petal/10 blur-3xl" />}
       {!isVideo && <Petals />}
 
@@ -238,7 +238,7 @@ export default function HeroSlider() {
           <Sparkles className="w-4 h-4 text-gold" /> Same-day flower delivery in KL & Selangor
         </div>
 
-        <div key={active} className={`hero-text-in ${isVideo ? "max-md:hidden [text-shadow:0_2px_16px_rgba(16,23,42,.75)]" : ""}`} aria-live="polite">
+        <div key={active} className={`hero-text-in ${isVideo ? "max-md:hidden [text-shadow:0_2px_16px_rgba(74,29,51,.75)]" : ""}`} aria-live="polite">
           <p className="mt-6 text-sm uppercase tracking-[0.25em] text-gold font-semibold">{s.eyebrow}</p>
           <h1 className="mt-3 font-serif text-[2.6rem] sm:text-6xl xl:text-7xl font-semibold leading-[1.05]">
             {s.title[0]} <span className="block italic text-petal">{s.title[1]}</span>
