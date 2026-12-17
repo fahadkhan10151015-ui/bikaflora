@@ -1,5 +1,6 @@
 import SeasonBanner from "@/components/sections/SeasonBanner";
-import { HERO_BOUQUET_SIZES, siteImages } from "@/lib/images";
+import { siteImages } from "@/lib/images";
+import { siteConfig } from "@/lib/site-config";
 import { getImageProps } from "next/image";
 import Link from "next/link";
 import FillImage from "@/components/ui/FillImage";
@@ -39,7 +40,7 @@ const reasons = [
   { icon: Truck, title: "KL & Selangor wide", text: "32 delivery areas, instant delivery or pre-order." },
 ];
 
-const heroRose = getImageProps({ src: "/images/hero/red-soap-rose-heart-large.webp", alt: "", width: 500, height: 500, quality: 70, sizes: HERO_BOUQUET_SIZES }).props;
+const heroOpening = getImageProps({ src: (siteConfig.hero?.video as { image?: string } | undefined)?.image || "/images/hero/elegant-blooms-mobile.webp", alt: "", fill: true, quality: 80, sizes: "(max-width: 767px) 100vw, 56vw" }).props;
 
 export default function Home() {
   // Hero picture hints: React lifts these <link> tags into <head>, so the picture starts downloading straight away
@@ -47,10 +48,7 @@ export default function Home() {
   const popular = featuredProducts().slice(0, 4);
   return (
     <>
-      {/* Phones start on the red rose heart photo (no video), so that is the picture to fetch first there. */}
-      <link rel="preload" as="image" imageSrcSet={heroRose.srcSet} imageSizes={heroRose.sizes} href={heroRose.src} media="(max-width: 767px)" fetchPriority="high" />
-      <link rel="preload" as="image" href="/video/hero-v4-poster.avif" type="image/avif" media="(min-width: 768px)" fetchPriority="high" />
-      {/* HERO: 4 auto-changing slides (background + bouquet + flowers) */}
+      <link rel="preload" as="image" imageSrcSet={heroOpening.srcSet} imageSizes={heroOpening.sizes} href={heroOpening.src} fetchPriority="high" />
       <HeroSlider />
 
       <section className="bg-white border-b border-blush-2"><div className="container-x py-8"><TrustBar /></div></section>

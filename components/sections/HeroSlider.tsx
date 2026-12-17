@@ -1,9 +1,8 @@
 "use client";
 import Link from "next/link";
 import FillImage from "@/components/ui/FillImage";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type TouchEvent } from "react";
 import Image from "next/image";
-import { HERO_BG_MOBILE } from "@/lib/images";
 import { ArrowRight, Sparkles, ChevronLeft, ChevronRight } from "lucide-react";
 import Petals from "./Petals";
 import { siteImages } from "@/lib/images";
@@ -72,213 +71,129 @@ heroEdits?.slides?.forEach((e, i) => {
 });
 
 const DURATION = 4000;
+const OPENING_DURATION = 12000;
+// Keep the existing "video" admin data key for compatibility with saved hero settings.
+const opening = {
+  eyebrow: "",
+  title: ["Elegant Blooms", "for Every Occasion"] as [string, string],
+  text: "Beautiful flowers, thoughtfully arranged to make every moment unforgettable.",
+  image: "/images/hero/elegant-blooms-mobile.webp",
+  alt: "Woman holding a hand-arranged bouquet of pink roses against soft ivory drapery",
+};
+if (heroEdits?.video?.title1) opening.title = [heroEdits.video.title1, heroEdits.video.title2 ?? ""];
+if (heroEdits?.video?.eyebrow) opening.eyebrow = heroEdits.video.eyebrow;
+if (heroEdits?.video?.text) opening.text = heroEdits.video.text;
+if (heroEdits?.video?.image) opening.image = heroEdits.video.image;
+if (heroEdits?.video?.alt) opening.alt = heroEdits.video.alt;
 
-/** Slide 1: a florist making a bouquet from start to finish (Pexels clips 4621364-4621356, free licence, edited and stored on our site). Plays once, then the photo slides follow. */
-const VIDEO_MS = 16000; // safety limit only; the slide moves on when the video ends (10s)
-const VIDEO_LEN = 10000; // progress bar length for the video slide
-const videoSlide: { eyebrow: string; title: [string, string]; text: string } = { eyebrow: "Online florist in KL & Selangor", title: ["Soap flower bouquets", "that last for months"] as [string, string], text: "Handmade by our florists, then delivered the same day across Kuala Lumpur and Selangor. No cut-off time, and you see a photo before it goes out." };
-if (heroEdits?.video?.title1) videoSlide.title = [heroEdits.video.title1, heroEdits.video.title2 ?? ""];
-if (heroEdits?.video?.eyebrow) videoSlide.eyebrow = heroEdits.video.eyebrow;
-if (heroEdits?.video?.text) videoSlide.text = heroEdits.video.text;
-
-/** Default hero content (used by the admin hero editor). */
-export const heroDefaults = { video: { ...videoSlide }, slides: slides.map((s) => ({ eyebrow: s.eyebrow, title1: s.title[0], title2: s.title[1], text: s.text, image: s.image, alt: s.alt })) };
+export const heroDefaults = { video: { ...opening }, slides: slides.map((s) => ({ eyebrow: s.eyebrow, title1: s.title[0], title2: s.title[1], text: s.text, image: s.image, alt: s.alt })) };
 
 export default function HeroSlider() {
   const [active, setActive] = useState(0);
   const total = slides.length + 1;
-  const isVideo = active === 0;
-  const video = useRef<HTMLVideoElement>(null);
-  // The 4 photo slides (backgrounds, bouquets, flowers) are only added a few seconds after the page
-  // has loaded — the video slide shows first, so the first load stays light and fast.
-  const [ready, setReady] = useState(false);
-  const [changed, setChanged] = useState(false);
-  // Phones skip the video: they start on the first photo slide (red rose heart), text on top, bouquet below.
-  const [mobile, setMobile] = useState(false);
-  const auto = useRef(false);
-  useEffect(() => {
-    const m = window.matchMedia("(max-width: 767px)");
-    const on = () => {
-      setMobile(m.matches);
-      if (m.matches) {
-        auto.current = true;
-        setActive((a) => (a === 0 ? 1 : a));
-        // Keep the plain first picture (already in the page) until the page has fully loaded, then bring in the animated stage.
-        // Swapping it earlier made a fresh, late-loading image the LCP element on phones.
-        const later = () => setTimeout(() => setReady(true), 2500);
-        if (document.readyState === "complete") later(); else window.addEventListener("load", later, { once: true });
-      }
-    };
-    on();
-    m.addEventListener("change", on);
-    return () => m.removeEventListener("change", on);
-  }, []);
-  useEffect(() => {
-    if (active === 0) return;
-    // The automatic switch on phones looks identical to the first paint, so no entry animation (and no stage swap yet).
-    if (auto.current) { auto.current = false; return; }
-    setReady(true);
-    setChanged(true);
-  }, [active]);
-  // Phones (portrait) get a sharp vertical edit (720x1280, 2 MB); laptops 1280p (2.1 MB); big / retina screens 1080p (3.2 MB). No sound track.
-  const [src, setSrc] = useState<{ v: string; p: string } | null>(null);
-  useEffect(() => {
-    const pick = () => {
-      const w = window.innerWidth, portrait = window.innerHeight > w, px = w * Math.min(window.devicePixelRatio || 1, 2);
-      if (w < 768) { setSrc(null); return; }
-      setSrc(portrait && w < 1024
-        ? { v: "/video/hero-v4-vertical.mp4", p: "/video/hero-v4-vertical-poster.webp" }
-        : px > 1400 ? { v: "/video/hero-v4-1920.mp4", p: "/video/hero-v4-poster.webp" }
-        : { v: "/video/hero-v4-1280.mp4", p: "/video/hero-v4-poster.webp" });
-    };
-    // Start the video only after the page (photos, text) has loaded, so it doesn't slow them down.
-    // The still poster image shows in the meantime.
-    // Start right after the page becomes interactive (the first picture is already on screen by then).
-    const t0 = setTimeout(pick, 150);
-    const m = window.matchMedia("(orientation: portrait)");
-    m.addEventListener("change", pick);
-    return () => { clearTimeout(t0); m.removeEventListener("change", pick); };
-  }, []);
-  useEffect(() => {
-    const v = video.current;
-    if (!v || !src) return;
-    if (!isVideo) { v.pause(); return; }
-    // iPhone only autoplays when the video is muted *before* play() — set it on the element itself.
-    v.muted = true; v.defaultMuted = true; v.playsInline = true;
-    v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); v.setAttribute("webkit-playsinline", "");
-    v.currentTime = 0;
-    // Play as soon as the first frames are ready (the file streams while it plays).
-    const start = () => { if (v.paused) v.play().catch(() => {}); };
-    if (v.readyState >= 3) start();
-    v.addEventListener("canplay", start);
-    v.addEventListener("loadeddata", start);
-    // If the phone still blocks autoplay (e.g. Low Power Mode), start on the first touch or scroll.
-    const kick = () => start();
-    const opts = { passive: true } as AddEventListenerOptions;
-    window.addEventListener("touchstart", kick, opts);
-    window.addEventListener("scroll", kick, opts);
-    window.addEventListener("click", kick);
-    return () => {
-      v.removeEventListener("canplay", start); v.removeEventListener("loadeddata", start);
-      window.removeEventListener("touchstart", kick); window.removeEventListener("scroll", kick); window.removeEventListener("click", kick);
-    };
-  }, [isVideo, src]);
+  const isOpening = active === 0;
   const [paused, setPaused] = useState(false);
-  // Pause only while the visitor is on another browser tab.
-  useEffect(() => {
-    const v = () => setPaused(document.hidden);
-    document.addEventListener("visibilitychange", v);
-    return () => document.removeEventListener("visibilitychange", v);
-  }, []);
   const touchX = useRef<number | null>(null);
+  useEffect(() => {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const visibility = () => setPaused(document.hidden || reduced.matches);
+    visibility();
+    document.addEventListener("visibilitychange", visibility);
+    reduced.addEventListener("change", visibility);
+    return () => {
+      document.removeEventListener("visibilitychange", visibility);
+      reduced.removeEventListener("change", visibility);
+    };
+  }, []);
 
   useEffect(() => {
     if (paused) return;
-    const t = setTimeout(() => setActive((a) => { const n = (a + 1) % total; return mobile && n === 0 ? 1 : n; }), isVideo ? VIDEO_MS : DURATION);
+    const t = setTimeout(() => setActive((a) => (a + 1) % total), isOpening ? OPENING_DURATION : DURATION);
     return () => clearTimeout(t);
-  }, [active, paused, isVideo, total, mobile]);
+  }, [active, paused, isOpening, total]);
 
-  const go = (d: number) => setActive((a) => {
-    const n = (a + d + total) % total;
-    return mobile && n === 0 ? (d > 0 ? 1 : total - 1) : n;
-  });
-  const s = isVideo ? videoSlide : slides[active - 1];
+  const go = (d: number) => setActive((a) => (a + d + total) % total);
+  const touch = {
+    onTouchStart: (e: TouchEvent) => { touchX.current = e.touches[0].clientX; },
+    onTouchEnd: (e: TouchEvent) => {
+      if (touchX.current === null) return;
+      const dx = e.changedTouches[0].clientX - touchX.current;
+      if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1);
+      touchX.current = null;
+    },
+  };
+  const labels = ["Elegant Blooms", ...slides.map((sl) => sl.alt)];
 
-  return (
-    <section className={`relative overflow-hidden bg-deep text-white ${changed ? "" : "hero-first"}`} aria-roledescription="carousel" aria-label="Featured bouquets"
-      onTouchStart={(e) => (touchX.current = e.touches[0].clientX)}
-      onTouchEnd={(e) => {
-        if (touchX.current === null) return;
-        const dx = e.changedTouches[0].clientX - touchX.current;
-        if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1);
-        touchX.current = null;
-      }}>
-      {/* backgrounds: one per slide, cross-fading with a slow zoom */}
-      {/* Phones: the first slide's background is in the page from the start (small, preloaded), so the biggest picture on
-          the screen paints early. Loading it late made it the LCP element (6-12 s on slow 4G). */}
-      <div className={`md:hidden absolute inset-0 transition-opacity duration-[1400ms] ${active <= 1 ? "opacity-100" : "opacity-0"}`} aria-hidden="true">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={HERO_BG_MOBILE(slides[0].bg)} alt="" width={128} height={85} decoding="async"
-          className={`absolute inset-0 w-full h-full object-cover object-center opacity-80 ${active === 1 ? "hero-bg-zoom" : ""}`} />
+  if (isOpening) return (
+    <section className="relative isolate overflow-hidden bg-[#aa8a77] text-white min-h-[520px] max-md:aspect-[3/4] md:min-h-[560px] lg:min-h-[620px] flex items-end md:items-center" aria-roledescription="carousel" aria-label="Featured bouquets" {...touch}>
+      <div className="absolute inset-0 md:left-[44%] -z-10">
+        <Image src={opening.image} alt={opening.alt} fill sizes="(max-width: 767px) 100vw, 56vw" quality={80} loading="eager" fetchPriority="high" className="object-cover object-[center_18%] md:object-[center_28%]" />
       </div>
-      {ready && slides.map((sl, i) => (
-        <div key={sl.bg} className={`absolute inset-0 transition-opacity duration-[1400ms] ${i === 0 ? "max-md:hidden " : ""}${i + 1 === active ? "opacity-100" : "opacity-0"}`} aria-hidden="true">
-          <FillImage src={sl.bg} alt="" w={1080} h={720} quality={70}
-            className={`object-cover object-center opacity-80 ${i + 1 === active ? "hero-bg-zoom" : ""}`} />
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(to_top,rgba(54,32,24,.76)_0%,rgba(74,42,29,.42)_28%,transparent_62%)] md:bg-[linear-gradient(to_right,#6f4c3e_0%,#9a7561_40%,rgba(154,117,97,.3)_57%,transparent_75%)]" />
+      <div className="relative w-full max-w-[1400px] mx-auto px-4 sm:px-7 md:px-16 lg:px-24 pb-7 pt-40 md:py-16">
+        <div className="text-center max-w-[570px] mx-auto md:mx-0 md:w-[49%] md:text-left [text-shadow:0_2px_8px_rgba(42,22,12,.35)]">
+          {opening.eyebrow && <p className="text-xs uppercase tracking-[.18em] mb-3">{opening.eyebrow}</p>}
+          <h1 className="font-serif italic !font-medium leading-[.98] text-[clamp(2.05rem,9.3vw,3.7rem)] md:text-[clamp(3rem,5.2vw,5.5rem)]">
+            {opening.title[0]} <span className="block text-[.78em] leading-[1.08] mt-1">{opening.title[1]}</span>
+          </h1>
+          <div className="my-4 md:my-6 flex items-center justify-center md:justify-start gap-3" aria-hidden="true">
+            <span className="h-px w-16 md:w-20 bg-white/75" /><span className="text-white text-lg leading-none">♥</span><span className="h-px w-16 md:w-20 bg-white/75" />
+          </div>
+          <p className="text-[clamp(1rem,4.1vw,1.3rem)] md:text-xl leading-snug font-serif !font-medium max-w-[430px] mx-auto md:mx-0">{opening.text}</p>
+          <div className="mt-5 md:mt-8 flex flex-wrap gap-2 sm:gap-3 justify-center md:justify-start [text-shadow:none]">
+            <Link href="/category/fresh-flowers" className="flex flex-1 md:flex-none items-center justify-center gap-1.5 whitespace-nowrap rounded-full max-[360px]:whitespace-normal max-[360px]:text-center border border-white/90 bg-[#9e1235] hover:bg-[#81102c] text-white font-medium px-2.5 sm:px-5 md:px-5 py-3 md:py-3.5 text-[clamp(.75rem,3.15vw,1rem)] transition">Shop Fresh Flowers <ArrowRight className="w-3.5 h-3.5 shrink-0" /></Link>
+            <Link href="/category/premium-bouquets" className="flex flex-1 md:flex-none items-center justify-center gap-1.5 whitespace-nowrap rounded-full max-[360px]:whitespace-normal max-[360px]:text-center border border-white/90 bg-white/10 hover:bg-white/25 text-white font-medium px-2.5 sm:px-5 md:px-5 py-3 md:py-3.5 text-[clamp(.75rem,3.15vw,1rem)] transition">Explore Soap Flowers <ArrowRight className="w-3.5 h-3.5 shrink-0" /></Link>
+          </div>
+          <div role="tablist" aria-label="Featured bouquets" className="mt-5 flex gap-1 justify-center md:justify-start">
+            {labels.map((label, i) => <button key={label} role="tab" aria-selected={i === active} aria-label={`Show ${label}`} onClick={() => setActive(i)} className="w-6 h-6 grid place-items-center"><span className={`w-2.5 h-2.5 rounded-full ${i === active ? "bg-[#9e1235] ring-1 ring-white/70" : "bg-white/75"}`} /></button>)}
+          </div>
+        </div>
+      </div>
+      <button onClick={() => go(-1)} aria-label="Previous slide" className="hidden md:grid absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full border border-white/40 bg-black/10 place-items-center"><ChevronLeft className="w-5 h-5" /></button>
+      <button onClick={() => go(1)} aria-label="Next slide" className="hidden md:grid absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full border border-white/40 bg-black/10 place-items-center"><ChevronRight className="w-5 h-5" /></button>
+    </section>
+  );
+
+  const s = slides[active - 1];
+  return (
+    <section className="relative overflow-hidden bg-deep text-white" aria-roledescription="carousel" aria-label="Featured bouquets" {...touch}>
+      {slides.map((sl, i) => (
+        <div key={sl.bg} className={`absolute inset-0 transition-opacity duration-[1400ms] ${i + 1 === active ? "opacity-100" : "opacity-0"}`} aria-hidden="true">
+          <FillImage src={sl.bg} alt="" w={1080} h={720} quality={70} className={`object-cover object-center opacity-80 ${i + 1 === active ? "hero-bg-zoom" : ""}`} />
         </div>
       ))}
-      {/* slide 1: video */}
-      <div className={`absolute inset-0 max-md:hidden transition-opacity duration-[1200ms] ${isVideo ? "opacity-100" : "opacity-0"}`} aria-hidden="true">
-        {/* Still frame shown instantly (only the right size is downloaded); the video takes over once loaded. */}
-        <picture>
-          <source media="(max-width: 767px)" srcSet="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" />
-          <source media="(min-width: 768px)" type="image/avif" srcSet="/video/hero-v4-poster.avif" />
-          <source media="(min-width: 768px)" srcSet="/video/hero-v4-poster.webp" width={1600} height={900} />
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/video/hero-v4-vertical-poster.webp" alt="" width={540} height={960} /* tablets in portrait */ fetchPriority="high" decoding="async"
-            className="absolute inset-0 w-full h-full object-cover object-center lg:object-[center_18%]" />
-        </picture>
-        {src && (
-          <video key={src.v} ref={video} src={src.v} muted playsInline autoPlay preload="auto" aria-hidden="true" disablePictureInPicture onEnded={() => setActive(1)}
-            className="absolute inset-0 w-full h-full object-cover object-center lg:object-[center_18%]" />
-        )}
-      </div>
-      <div className={`absolute inset-0 transition-opacity duration-700 ${isVideo ? "max-lg:opacity-0 bg-[linear-gradient(to_right,rgba(16,23,42,.82)_0%,rgba(16,23,42,.55)_32%,rgba(16,23,42,0)_58%)]" : "bg-gradient-to-r from-deep/95 via-deep/65 to-deep/15"}`} />
-      <div className={`absolute inset-0 transition-opacity duration-700 ${isVideo ? "bg-[linear-gradient(to_top,rgba(16,23,42,.9)_0%,rgba(16,23,42,.6)_34%,rgba(16,23,42,0)_58%)] lg:bg-none" : "bg-gradient-to-t from-deep/80 via-transparent to-deep/30"}`} />
-      {!isVideo && <div className="absolute -top-32 -left-32 w-[480px] h-[480px] rounded-full bg-petal/10 blur-3xl" />}
-      {!isVideo && <Petals />}
-
-      {/* arrows */}
+      <div className="absolute inset-0 bg-gradient-to-r from-deep/95 via-deep/65 to-deep/15" />
+      <div className="absolute inset-0 bg-gradient-to-t from-deep/80 via-transparent to-deep/30" />
+      <div className="absolute -top-32 -left-32 w-[480px] h-[480px] rounded-full bg-petal/10 blur-3xl" />
+      <Petals />
       <button onClick={() => go(-1)} aria-label="Previous slide" className="hidden md:grid absolute left-4 top-1/2 -translate-y-1/2 z-10 w-12 h-12 rounded-full bg-white/10 border border-white/25 place-items-center hover:bg-white/20 transition"><ChevronLeft className="w-6 h-6" /></button>
       <button onClick={() => go(1)} aria-label="Next slide" className="hidden md:grid absolute right-4 top-1/2 -translate-y-1/2 z-10 w-12 h-12 rounded-full bg-white/10 border border-white/25 place-items-center hover:bg-white/20 transition"><ChevronRight className="w-6 h-6" /></button>
-
       <div className="relative container-x pt-8 pb-14 lg:py-16 grid lg:grid-cols-2 gap-6 lg:gap-8 items-center">
-      <div className="max-w-2xl order-2 lg:order-1 text-center lg:text-left">
-        <div className="inline-flex items-center gap-2 bg-deep/45 border border-white/25 rounded-full px-4 py-1.5 text-xs font-semibold">
-          <Sparkles className="w-4 h-4 text-gold" /> Same-day flower delivery in KL & Selangor
-        </div>
-
-        <div key={active} className={`hero-text-in ${isVideo ? "max-md:hidden [text-shadow:0_2px_16px_rgba(16,23,42,.75)]" : ""}`} aria-live="polite">
-          <p className="mt-6 text-sm uppercase tracking-[0.25em] text-gold font-semibold">{s.eyebrow}</p>
-          <h1 className="mt-3 font-serif text-[2.6rem] sm:text-6xl xl:text-7xl font-semibold leading-[1.05]">
-            {s.title[0]} <span className="block italic text-petal">{s.title[1]}</span>
-          </h1>
-          <p className="mt-5 text-lg md:text-xl text-white/85 leading-relaxed max-w-xl mx-auto lg:mx-0">{s.text}</p>
-        </div>
-
-        {/* Phones, before the page script runs: the same text the first photo slide shows (no jump when it takes over). */}
-        {isVideo && (
-          <div className="md:hidden" aria-hidden="true">
-            <p className="mt-6 text-sm uppercase tracking-[0.25em] text-gold font-semibold">{slides[0].eyebrow}</p>
-            <p className="mt-3 font-serif text-[2.6rem] sm:text-6xl xl:text-7xl font-semibold leading-[1.05]">
-              {slides[0].title[0]} <span className="block italic text-petal">{slides[0].title[1]}</span>
-            </p>
-            <p className="mt-5 text-lg md:text-xl text-white/85 leading-relaxed max-w-xl mx-auto lg:mx-0">{slides[0].text}</p>
+        <div className="max-w-2xl order-2 lg:order-1 text-center lg:text-left">
+          <div className="inline-flex items-center gap-2 bg-deep/45 border border-white/25 rounded-full px-4 py-1.5 text-xs font-semibold">
+            <Sparkles className="w-4 h-4 text-gold" /> Same-day flower delivery in KL &amp; Selangor
           </div>
-        )}
-        <div className="mt-8 flex flex-wrap gap-3 justify-center lg:justify-start">
-          <Link href="/shop" className="btn bg-white text-brand hover:bg-blush !px-7 !py-4">Shop Bouquets <ArrowRight className="w-4 h-4" /></Link>
-          <WhatsAppButton label="Order on WhatsApp" className="btn btn-wa !px-7 !py-4 shadow-xl shadow-wa/30" />
-        </div>
-
-        {/* slide controls */}
-        <div className="mt-8 flex items-center gap-2 justify-center lg:justify-start">
-          <button onClick={() => go(-1)} aria-label="Previous slide" className="md:hidden w-8 h-8 rounded-full bg-white/10 grid place-items-center mr-1"><ChevronLeft className="w-4 h-4" /></button>
-          <div className="flex items-center gap-2" role="tablist" aria-label="Featured bouquets">
-          {["How we make a bouquet", ...slides.map((sl) => sl.alt)].map((label, i) => (
-            <button key={label} role="tab" aria-selected={i === active} aria-label={`Show ${label}`} onClick={() => setActive(i)}
-              className={`relative h-1.5 rounded-full overflow-hidden transition-all ${i === 0 ? "max-md:hidden " : ""}${i === active ? "w-14 bg-white/25" : "w-6 bg-white/25 hover:bg-white/40"}`}>
-              {i === active && <span key={`${active}-${paused}`} className={`absolute inset-y-0 left-0 bg-gold ${paused ? "w-full" : "hero-progress"}`} style={{ animationDuration: `${isVideo ? VIDEO_LEN : DURATION}ms` }} />}
-            </button>
-          ))}
+          <div key={active} className="hero-text-in" aria-live="polite">
+            <p className="mt-6 text-sm uppercase tracking-[0.25em] text-gold font-semibold">{s.eyebrow}</p>
+            <h1 className="mt-3 font-serif text-[2.6rem] sm:text-6xl xl:text-7xl font-semibold leading-[1.05]">{s.title[0]} <span className="block italic text-petal">{s.title[1]}</span></h1>
+            <p className="mt-5 text-lg md:text-xl text-white/85 leading-relaxed max-w-xl mx-auto lg:mx-0">{s.text}</p>
           </div>
-          <button onClick={() => go(1)} aria-label="Next slide" className="md:hidden w-8 h-8 rounded-full bg-white/10 grid place-items-center ml-1"><ChevronRight className="w-4 h-4" /></button>
+          <div className="mt-8 flex flex-wrap gap-3 justify-center lg:justify-start">
+            <Link href="/shop" className="btn bg-white text-brand hover:bg-blush !px-7 !py-4">Shop Bouquets <ArrowRight className="w-4 h-4" /></Link>
+            <WhatsAppButton label="Order on WhatsApp" className="btn btn-wa !px-7 !py-4 shadow-xl shadow-wa/30" />
+          </div>
+          <div className="mt-8 flex items-center gap-2 justify-center lg:justify-start">
+            <button onClick={() => go(-1)} aria-label="Previous slide" className="md:hidden w-8 h-8 rounded-full bg-white/10 grid place-items-center mr-1"><ChevronLeft className="w-4 h-4" /></button>
+            <div role="tablist" aria-label="Featured bouquets" className="flex items-center gap-2">
+              {labels.map((label, i) => <button key={label} role="tab" aria-selected={i === active} aria-label={`Show ${label}`} onClick={() => setActive(i)}
+                className={`relative h-1.5 rounded-full overflow-hidden transition-all ${i === active ? "w-14 bg-white/25" : "w-6 bg-white/25 hover:bg-white/40"}`}>
+                {i === active && <span key={`${active}-${paused}`} className={`absolute inset-y-0 left-0 bg-gold ${paused ? "w-full" : "hero-progress"}`} style={{ animationDuration: `${DURATION}ms` }} />}
+              </button>)}
+            </div>
+            <button onClick={() => go(1)} aria-label="Next slide" className="md:hidden w-8 h-8 rounded-full bg-white/10 grid place-items-center ml-1"><ChevronRight className="w-4 h-4" /></button>
+          </div>
         </div>
-      </div>
-      <div className={`order-1 lg:order-2 transition-opacity duration-700 ${isVideo ? "md:opacity-0 md:pointer-events-none" : "opacity-100"}`}>
-        {/* In the page from the start (no swap later), so on phones the first bouquet photo is the LCP image and paints early. */}
-        <HeroStage slides={slides} active={isVideo ? -1 : active - 1} firstOnPhones />
-      </div>
+        <div className="order-1 lg:order-2"><HeroStage slides={slides} active={active - 1} /></div>
       </div>
     </section>
   );

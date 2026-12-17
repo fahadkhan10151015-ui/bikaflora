@@ -8,7 +8,7 @@ import { card, Note } from "./ui";
 
 type Slide = { eyebrow: string; title1: string; title2: string; text: string; image?: string; alt?: string };
 
-/** Edit the homepage hero: the video slide text and each bouquet slide (text + photo). */
+/** Edit the homepage hero: the opening photo and each bouquet slide (text + photo). */
 export default function HeroEditor({ onClose }: { onClose: () => void }) {
   const [video, setVideo] = useState<Slide>({ ...heroDefaults.video, title1: heroDefaults.video.title[0], title2: heroDefaults.video.title[1] });
   const [slides, setSlides] = useState<Slide[]>(heroDefaults.slides);
@@ -45,8 +45,8 @@ export default function HeroEditor({ onClose }: { onClose: () => void }) {
     <div className="grid sm:grid-cols-2 gap-4">
       <Field label="Small line above the title" value={s.eyebrow} onChange={(v) => onChange({ eyebrow: v })} />
       <div />
-      <Field label="Title (white)" value={s.title1} onChange={(v) => onChange({ title1: v })} />
-      <Field label="Title (pink, second line)" value={s.title2} onChange={(v) => onChange({ title2: v })} />
+      <Field label="Title (first line)" value={s.title1} onChange={(v) => onChange({ title1: v })} />
+      <Field label="Title (second line)" value={s.title2} onChange={(v) => onChange({ title2: v })} />
       <div className="sm:col-span-2"><Field label="Text" rows={2} value={s.text} onChange={(v) => onChange({ text: v })} /></div>
     </div>
   );
@@ -65,8 +65,9 @@ export default function HeroEditor({ onClose }: { onClose: () => void }) {
       {msg && <Note kind={msg.kind}>{msg.text}</Note>}
 
       <section className={`${card} p-5 sm:p-6 space-y-4`}>
-        <h3 className="text-xl font-semibold">Slide 1 · Florist video</h3>
+        <h3 className="text-xl font-semibold">Slide 1 · Opening photo</h3>
         {slideFields(video, (p) => setVideo((v) => ({ ...v, ...p })))}
+        <SingleImage label="Opening hero photo" src={video.image ?? ""} alt={video.alt ?? ""} folder="hero" name={video.title1 || "hero"} hint="Use a portrait photo without text for the mobile hero." onChange={(image, alt) => setVideo((v) => ({ ...v, image: image || heroDefaults.video.image, alt }))} />
       </section>
       {slides.map((s, i) => (
         <section key={i} className={`${card} p-5 sm:p-6 space-y-4`}>
