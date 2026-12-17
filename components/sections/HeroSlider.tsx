@@ -10,6 +10,7 @@ import HeroStage, { type StageSlide } from "./HeroStage";
 import { Rose, Daisy, Sunflower, GoldBall, Sprig, Orchid, Leaf } from "./Flowers";
 import WhatsAppButton from "@/components/whatsapp/WhatsAppButton";
 import { siteConfig } from "@/lib/site-config";
+import { site } from "@/lib/site";
 
 type Slide = StageSlide & { slug: string; bg: string; eyebrow: string; title: [string, string]; text: string };
 
@@ -88,7 +89,7 @@ if (heroEdits?.video?.alt) opening.alt = heroEdits.video.alt;
 
 export const heroDefaults = { video: { ...opening }, slides: slides.map((s) => ({ eyebrow: s.eyebrow, title1: s.title[0], title2: s.title[1], text: s.text, image: s.image, alt: s.alt })) };
 
-export default function HeroSlider() {
+export default function HeroSlider({ freshFlowersAvailable = false }: { freshFlowersAvailable?: boolean }) {
   const [active, setActive] = useState(0);
   const total = slides.length + 1;
   const isOpening = active === 0;
@@ -141,7 +142,7 @@ export default function HeroSlider() {
           </div>
           <p className="text-[clamp(1rem,4.1vw,1.3rem)] md:text-xl leading-snug font-serif !font-medium max-w-[430px] mx-auto md:mx-0">{opening.text}</p>
           <div className="mt-5 md:mt-8 flex flex-wrap gap-2 sm:gap-3 justify-center md:justify-start [text-shadow:none]">
-            <Link href="/category/fresh-flowers" className="flex flex-1 md:flex-none items-center justify-center gap-1.5 whitespace-nowrap rounded-full max-[360px]:whitespace-normal max-[360px]:text-center border border-white/90 bg-[#9e1235] hover:bg-[#81102c] text-white font-medium px-2.5 sm:px-5 md:px-5 py-3 md:py-3.5 text-[clamp(.75rem,3.15vw,1rem)] transition">Shop Fresh Flowers <ArrowRight className="w-3.5 h-3.5 shrink-0" /></Link>
+            <Link href={freshFlowersAvailable ? "/category/fresh-flowers" : `https://wa.me/${site.whatsapp}?text=${encodeURIComponent("Hi BikaFlora! Are fresh flower bouquets available?")}`} className="flex flex-1 md:flex-none items-center justify-center gap-1.5 whitespace-nowrap rounded-full max-[360px]:whitespace-normal max-[360px]:text-center border border-white/90 bg-[#9e1235] hover:bg-[#81102c] text-white font-medium px-2.5 sm:px-5 md:px-5 py-3 md:py-3.5 text-[clamp(.75rem,3.15vw,1rem)] transition">Shop Fresh Flowers <ArrowRight className="w-3.5 h-3.5 shrink-0" /></Link>
             <Link href="/category/premium-bouquets" className="flex flex-1 md:flex-none items-center justify-center gap-1.5 whitespace-nowrap rounded-full max-[360px]:whitespace-normal max-[360px]:text-center border border-white/90 bg-white/10 hover:bg-white/25 text-white font-medium px-2.5 sm:px-5 md:px-5 py-3 md:py-3.5 text-[clamp(.75rem,3.15vw,1rem)] transition">Explore Soap Flowers <ArrowRight className="w-3.5 h-3.5 shrink-0" /></Link>
           </div>
           <div role="tablist" aria-label="Featured bouquets" className="mt-5 flex gap-1 justify-center md:justify-start">

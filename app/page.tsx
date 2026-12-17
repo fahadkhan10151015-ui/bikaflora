@@ -49,7 +49,7 @@ export default function Home() {
   return (
     <>
       <link rel="preload" as="image" imageSrcSet={heroOpening.srcSet} imageSizes={heroOpening.sizes} href={heroOpening.src} fetchPriority="high" />
-      <HeroSlider />
+      <HeroSlider freshFlowersAvailable={Boolean(getCategory("fresh-flowers"))} />
 
       <section className="bg-white border-b border-blush-2"><div className="container-x py-8"><TrustBar /></div></section>
 
