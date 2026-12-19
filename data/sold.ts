@@ -66,7 +66,7 @@ const base: Record<string, number> = {
   "classic-red-rose-bouquet": 4,
   "premium-pink-rose-bouquet": 3,
   "royal-red-rose-bouquet": 4,
-  "pastel-paradise-bouquet": 2,
+  "pastel-paradise-mixed-flower-bouquet": 2,
 };
 
 export const sold: Record<string, number> = { ...base };
