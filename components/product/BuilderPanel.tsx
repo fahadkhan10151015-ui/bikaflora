@@ -67,7 +67,7 @@ export default function BuilderPanel({ p }: { p: Product }) {
               <p className="text-sm font-semibold mb-2">
                 <span className="text-gold-deep mr-1.5">{gi + 1}.</span>{g.title}{g.hint && <span className="font-normal text-muted"> {g.hint}</span>}
               </p>
-              <div className="grid grid-cols-3 gap-2">
+              <div className={`grid gap-2 ${g.options.length === 4 ? "grid-cols-2 sm:grid-cols-4" : "grid-cols-3"}`}>
                 {g.options.map((o) => {
                   const on = picks[g.id] === o.id;
                   const Icon = o.icon ? icons[o.icon] : null;
@@ -76,7 +76,7 @@ export default function BuilderPanel({ p }: { p: Product }) {
                       className={`relative rounded-2xl border-2 px-2 py-2.5 text-center transition ${on ? "border-brand bg-brand text-white" : "border-blush-2 bg-white hover:border-brand/50"}`}>
                       {Icon && <Icon className={`w-5 h-5 mx-auto mb-1 ${on ? "text-gold" : "text-muted"}`} />}
                       <span className="block text-sm font-semibold leading-tight">{o.label}</span>
-                      <span className={`block text-xs mt-1 ${on ? "text-white/80" : "text-muted"}`}>{gi === 0 ? formatPrice(p.price + o.add) : o.add ? `+${formatPrice(o.add)}` : "Free"}</span>
+                      <span className={`block text-xs mt-1 ${on ? "text-white/80" : "text-muted"}`}>{gi === 0 ? formatPrice(p.price + o.add) : o.add ? `+${formatPrice(o.add)}` : o.icon === "none" ? "Free" : "Included"}</span>
                       {on && <Check className="absolute top-1.5 right-1.5 w-3.5 h-3.5 text-gold" />}
                     </button>
                   );
