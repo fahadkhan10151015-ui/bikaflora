@@ -1,9 +1,9 @@
 "use client";
 import { useState } from "react";
-import { Ban, Feather, Cog, CalendarClock, Check, Plus } from "lucide-react";
+import { Ban, Feather, Cog, CalendarClock, Check, Plus, Sparkles, Camera, Leaf, Truck } from "lucide-react";
 import type { Product } from "@/data/products";
 import { formatPrice } from "@/lib/site";
-import { productMessages } from "@/lib/whatsapp";
+import { productMessages, waLink } from "@/lib/whatsapp";
 import { useAuth, displayName } from "@/components/auth/AuthProvider";
 import { useWhatsAppChooser } from "@/components/whatsapp/WhatsAppChooser";
 import { useOrderList } from "@/components/order/OrderListProvider";
@@ -111,11 +111,31 @@ export default function BuilderPanel({ p }: { p: Product }) {
         </div>
       </div>
 
-      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
-        <span>Other colours or ideas? Ask us on WhatsApp.{p.choiceNotes?.[0] ? ` ${p.choiceNotes[0]}` : ""}</span>
-        <button type="button" onClick={() => { list.add({ slug: p.slug, size: extras.join(", "), price: total }); list.open(); }}
-          className="inline-flex items-center gap-1 font-semibold text-brand hover:underline"><Plus className="w-3.5 h-3.5" /> Add to order list</button>
+      <button type="button" onClick={() => { list.add({ slug: p.slug, size: extras.join(", "), price: total }); list.open(); }}
+        className="btn btn-outline w-full !py-3.5 mt-3">
+        <Plus className="w-5 h-5" /> Add to order list
+      </button>
+      <p className="mt-2 text-xs text-muted text-center">Ordering more than one bouquet? Add them to your order list and send everything in one WhatsApp message.</p>
+
+      <div className="mt-5 rounded-3xl border-2 border-gold/50 bg-gradient-to-br from-gold/15 to-blush/60 p-5">
+        <p className="flex items-center gap-2 font-semibold text-lg"><Sparkles className="w-5 h-5 text-gold" /> Want it your way? We can customise it</p>
+        <p className="mt-1 text-sm text-muted">Tell us your idea and we'll tell you what's possible and the price before you pay.</p>
+        <div className="mt-3 flex flex-wrap gap-2 text-sm">
+          {["Different colour", "More or fewer stems", "Your own idea or theme"].map((t) => (
+            <span key={t} className="rounded-full bg-white border border-gold/40 px-3 py-1">{t}</span>
+          ))}
+        </div>
+        <a href={waLink(`Hi BikaFlora! I'd like to customise the ${p.name} (${p.sku}). My idea: `)} target="_blank" rel="noopener"
+          className="btn btn-primary w-full !py-3 mt-4"><WhatsAppIcon className="w-5 h-5" /> Ask about customising</a>
+        {p.choiceNotes?.[0] && <p className="mt-2 text-xs text-muted text-center">{p.choiceNotes[0]}</p>}
       </div>
+
+      <ul className="mt-5 grid grid-cols-3 gap-2 text-xs text-center">
+        {[[Leaf, p.categories.includes("fresh-flowers") ? "Fresh from our supplier" : "Handmade by our florists"], [Camera, "Photo before delivery"], [Truck, "KL & Selangor delivery"]].map(([Icon, t]) => {
+          const I = Icon as typeof Leaf;
+          return <li key={t as string} className="rounded-2xl bg-white border border-blush-2/70 px-2 py-3"><I className="w-5 h-5 mx-auto mb-1 text-brand" />{t as string}</li>;
+        })}
+      </ul>
 
       {/* Phones: the live total and order button stay on screen while choosing. */}
       <div className="lg:hidden fixed bottom-0 inset-x-0 z-40 glass border-t border-blush-2 px-4 py-3 flex items-center gap-3">
