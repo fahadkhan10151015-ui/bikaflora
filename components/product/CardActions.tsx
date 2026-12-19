@@ -7,7 +7,7 @@ import { WhatsAppIcon } from "@/components/whatsapp/WhatsAppIcon";
 
 /** Two buttons on every product card: order this one now, or add it to a multi-item order list. */
 /** Only what the buttons need (keeps the page small — not the whole product description). */
-export type CardProduct = { slug: string; name: string; sku: string; price: number; instant: boolean; variants?: string[] };
+export type CardProduct = { slug: string; name: string; sku: string; price: number; instant: boolean; variants?: string[]; choose?: boolean };
 
 export default function CardActions({ p }: { p: CardProduct }) {
   const { user } = useAuth();
@@ -22,6 +22,13 @@ export default function CardActions({ p }: { p: CardProduct }) {
       p.instant ? "Same-day Instant Delivery or Pre-order (please advise)" : "Pre-order (I will share my date)",
       user ? { name: displayName(user), email: user.email } : undefined,
     )[0].text,
+  );
+
+  // Products with size or add-on steps are chosen on their own page.
+  if (p.choose) return (
+    <div className="mt-2 sm:mt-3 flex">
+      <a href={`/product/${p.slug}`} className="flex-1 inline-flex items-center justify-center rounded-full bg-brand text-white text-xs sm:text-sm font-semibold py-2 sm:py-2.5 hover:brightness-110 transition">Choose size</a>
+    </div>
   );
 
   return (

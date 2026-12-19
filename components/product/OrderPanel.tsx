@@ -2,7 +2,7 @@
 import DeliveryFeeNote from "@/components/ui/DeliveryFeeNote";
 import { useState } from "react";
 import { useEffect } from "react";
-import { Zap, CalendarClock, Check, Plus, Palette, Mail, ShoppingBag } from "lucide-react";
+import { Zap, CalendarClock, Check, Plus, Palette, Mail, ShoppingBag, Ban, Feather, Cog, Sparkles, MessageCircle } from "lucide-react";
 import { useOrderList } from "@/components/order/OrderListProvider";
 import Stars from "./Stars";
 import SoldBadge from "./SoldBadge";
@@ -17,6 +17,7 @@ import { useWhatsAppChooser } from "@/components/whatsapp/WhatsAppChooser";
 import { WhatsAppIcon } from "@/components/whatsapp/WhatsAppIcon";
 
 const deliveryIcons = { instant: Zap, preorder: CalendarClock };
+const choiceIcons = { none: Ban, wings: Feather, motor: Cog };
 
 /** Extras offered with every bouquet. */
 const cardOptions = [
@@ -54,9 +55,15 @@ export default function OrderPanel({ p }: { p: Product }) {
   const [bag, setBag] = useState(false);
   const showCard = extrasOn && p.giftCard !== false;
   const showBag = extrasOn && p.protectionBag !== false;
-  const price = p.price + (showBag && bag ? BAG_PRICE : 0);
+  // Build-your-own products: one pick per step, first option by default.
+  const groups = p.choices ?? [];
+  const [picks, setPicks] = useState<Record<string, string>>(() => Object.fromEntries(groups.map((g) => [g.id, g.options[0].id])));
+  const chosen = groups.map((g) => ({ g, o: g.options.find((o) => o.id === picks[g.id]) ?? g.options[0] }));
+  const base = p.price + chosen.reduce((s, c) => s + c.o.add, 0);
+  const price = base + (showBag && bag ? BAG_PRICE : 0);
   const cardLabel = cardOptions.find((c) => c.id === card)!.label;
   const extras = [
+    ...chosen.map(({ g, o }) => `${g.title.replace(/^(Choose your |Add )/, "")}: ${o.label}${o.add ? ` (+${formatPrice(o.add)})` : ""}`),
     ...(showCard ? [`Card: ${cardLabel}${card === "handwritten" && cardMsg.trim() ? ` – "${cardMsg.trim()}"` : ""}`] : []),
     ...(showBag ? [bag ? `Protection bag: Yes (+${formatPrice(BAG_PRICE)})` : "Protection bag: No"] : []),
   ];
@@ -82,6 +89,7 @@ export default function OrderPanel({ p }: { p: Product }) {
         <SoldBadge slug={p.slug} size="lg" />
       </div>
       <div className="flex flex-wrap items-baseline gap-x-3 gap-y-2">
+        {groups.length > 0 && <span className="text-sm text-muted">From</span>}
         <span className="text-3xl font-semibold text-brand">{formatPrice(p.price)}</span>
         {p.compareAt && (
           <>
@@ -93,6 +101,67 @@ export default function OrderPanel({ p }: { p: Product }) {
         )}
       </div>
       <DeliveryFeeNote className="-mt-1 rounded-xl bg-blush/70 px-3 py-2.5" />
+
+      {groups.length > 0 && (
+        <div className="space-y-6">
+          {!p.instant && (
+            <p className="flex items-start gap-2.5 rounded-2xl border border-gold/40 bg-gold/10 px-4 py-3 text-sm">
+              <CalendarClock className="w-5 h-5 text-gold shrink-0 mt-0.5" />
+              <span><b>Pre-order only.</b> Made fresh for your date, so please order at least 24 to 48 hours ahead.</span>
+            </p>
+          )}
+          {groups.map((g, gi) => (
+            <fieldset key={g.id}>
+              <legend className="flex items-center gap-2.5 mb-3">
+                <span className="grid place-items-center w-7 h-7 rounded-full bg-brand text-white text-sm font-bold">{gi + 1}</span>
+                <span className="font-semibold">{g.title}</span>
+                {g.hint && <span className="text-xs text-muted">{g.hint}</span>}
+              </legend>
+              <div className={`grid gap-2.5 ${g.options.some((o) => o.icon) ? "grid-cols-3" : ""}`} role="radiogroup" aria-label={g.title}>
+                {g.options.map((o) => {
+                  const on = picks[g.id] === o.id;
+                  const Icon = o.icon ? choiceIcons[o.icon] : null;
+                  const priceTag = gi === 0 ? formatPrice(p.price + o.add) : `+${formatPrice(o.add)}`;
+                  return Icon ? (
+                    <button key={o.id} type="button" role="radio" aria-checked={on} onClick={() => setPicks({ ...picks, [g.id]: o.id })}
+                      className={`relative flex flex-col items-center text-center rounded-2xl border-2 px-2 py-3.5 transition ${on ? "border-brand bg-blush/60" : "border-blush-2 bg-white hover:border-brand/50"}`}>
+                      <Icon className={`w-6 h-6 mb-1.5 ${on ? "text-brand" : "text-muted"}`} />
+                      <span className="text-sm font-semibold leading-tight">{o.label}</span>
+                      {o.note && <span className="text-[11px] text-muted mt-0.5">{o.note}</span>}
+                      <span className={`mt-2 text-xs font-bold px-2.5 py-1 rounded-full ${on ? "bg-brand text-white" : "bg-blush text-brand"}`}>{priceTag}</span>
+                      {on && <Check className="absolute top-2 right-2 w-4 h-4 text-brand" />}
+                    </button>
+                  ) : (
+                    <button key={o.id} type="button" role="radio" aria-checked={on} onClick={() => setPicks({ ...picks, [g.id]: o.id })}
+                      className={`flex items-center gap-3 rounded-2xl border-2 px-4 py-3 text-left transition ${on ? "border-brand bg-blush/60" : "border-blush-2 bg-white hover:border-brand/50"}`}>
+                      <span className={`grid place-items-center w-5 h-5 rounded-full border-2 shrink-0 ${on ? "border-brand" : "border-blush-2"}`}>{on && <span className="w-2.5 h-2.5 rounded-full bg-brand" />}</span>
+                      <span className="flex-1 min-w-0"><span className="block font-semibold">{o.label}</span>{o.note && <span className="block text-xs text-muted">{o.note}</span>}</span>
+                      <span className={`text-sm font-bold px-3 py-1 rounded-full ${on ? "bg-brand text-white" : "bg-blush text-brand"}`}>{priceTag}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </fieldset>
+          ))}
+          <div className="rounded-2xl border-2 border-brand/30 bg-white p-4" aria-live="polite">
+            <div className="space-y-1 text-sm">
+              {chosen.map(({ g, o }, i) => (
+                <div key={g.id} className="flex justify-between gap-3"><span className="text-muted">{o.label}</span><span>{i === 0 ? formatPrice(p.price + o.add) : o.add ? `+${formatPrice(o.add)}` : "Free"}</span></div>
+              ))}
+              {showBag && bag && <div className="flex justify-between gap-3"><span className="text-muted">Protection bag</span><span>+{formatPrice(BAG_PRICE)}</span></div>}
+            </div>
+            <div className="mt-3 pt-3 border-t border-blush-2 flex items-baseline justify-between">
+              <span className="font-semibold">Your total</span>
+              <span className="text-2xl font-semibold text-brand">{formatPrice(price)}</span>
+            </div>
+            <p className="mt-1 text-[11px] text-muted text-right">Delivery fee confirmed on WhatsApp</p>
+          </div>
+          <div className="rounded-2xl bg-blush/60 px-4 py-3 text-sm space-y-1.5">
+            <p className="flex items-start gap-2"><Sparkles className="w-4 h-4 text-gold shrink-0 mt-0.5" /><span><b>Want it customised?</b> Other colours, a ribbon or a name topper can be discussed on WhatsApp.</span></p>
+            {p.choiceNotes?.map((n) => <p key={n} className="flex items-start gap-2 text-muted"><MessageCircle className="w-4 h-4 shrink-0 mt-0.5" /><span>{n}</span></p>)}
+          </div>
+        </div>
+      )}
 
       {p.variants && (
         <fieldset>
@@ -179,7 +248,7 @@ export default function OrderPanel({ p }: { p: Product }) {
         </>
       )}
 
-      {price !== p.price && (
+      {groups.length === 0 && price !== p.price && (
         <div className="flex items-center justify-between rounded-2xl bg-white border border-blush-2 px-4 py-3">
           <span className="text-sm text-muted">Total with bag</span>
           <span className="text-xl font-semibold text-brand">{formatPrice(price)}</span>

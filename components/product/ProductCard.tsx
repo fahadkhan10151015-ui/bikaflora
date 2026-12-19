@@ -46,10 +46,10 @@ export default function ProductCard({ p, priority = false }: { p: CardItem; prio
           )}
         </div>
         <div className="mt-auto pt-1.5 sm:pt-2 flex flex-wrap items-baseline gap-x-1.5 sm:gap-x-2 text-sm sm:text-base">
-          <span className="font-semibold text-brand">{formatPrice(p.price)}</span>
+          <span className="font-semibold text-brand">{p.choices && <span className="text-xs font-normal text-muted">From </span>}{formatPrice(p.price)}</span>
           {p.compareAt && <span className="text-xs text-muted line-through">{formatPrice(p.compareAt)}</span>}
         </div>
-        <CardActions p={{ slug: p.slug, name: p.name, sku: p.sku, price: p.price, instant: p.instant, variants: p.variants?.map((v) => v.label) }} />
+        <CardActions p={{ slug: p.slug, name: p.name, sku: p.sku, price: p.price, instant: p.instant, variants: p.variants?.map((v) => v.label), choose: !!p.choices }} />
       </div>
     </div>
   );

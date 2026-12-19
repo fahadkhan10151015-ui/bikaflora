@@ -131,7 +131,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           </div>
           <p className="mt-1 text-sm text-muted">Product code: {p.sku}</p>
           <p className="mt-4 text-muted leading-relaxed">{seo?.short ?? p.short}</p>
-          <div className="mt-6"><OrderPanel p={p} /></div>
+          <div id="order" className="mt-6 scroll-mt-24"><OrderPanel p={p} /></div>
           <ul className="mt-8 grid grid-cols-2 gap-3 text-sm lg:hidden">
             {perks.filter((k) => !("instant" in k) || p.instant).map(({ icon: Icon, text }) => (
               <li key={text} className="flex items-center gap-2 bg-white rounded-xl px-3 py-2.5 border border-blush-2/70"><Icon className="w-4 h-4 text-brand" /> {text}</li>
