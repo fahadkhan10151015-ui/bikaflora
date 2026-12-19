@@ -60,6 +60,10 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
     sku: p.sku,
     image: [...new Set([...p.images, ...(p.variants?.flatMap((v) => v.images) ?? [])])].map((i) => (i.startsWith("http") ? i : absoluteUrl(i))),
     description: seo?.short ?? p.description,
+    ...(p.video && {
+      subjectOf: { "@type": "VideoObject", name: `${p.name} video`, description: seo?.short ?? p.short, uploadDate: p.videoDate ?? "2026-12-19",
+        thumbnailUrl: p.images[0].startsWith("http") ? p.images[0] : absoluteUrl(p.images[0]), contentUrl: absoluteUrl(p.video) },
+    }),
     brand: { "@type": "Brand", name: site.name },
     ...(cat ? { category: cat.name } : {}),
     // Star rating + reviews, only when this bouquet has real customer reviews (never made up).
@@ -114,7 +118,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
       <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-start">
         <div className="lg:sticky lg:top-32">
-          <Gallery alt={`${p.name} by ${site.name}`} alts={seo?.alts} />
+          <Gallery alt={`${p.name} by ${site.name}`} alts={seo?.alts} video={p.video} />
         <ul className="hidden lg:grid mt-5 grid-cols-2 gap-3 text-sm">
               {perks.filter((k) => !("instant" in k) || p.instant).map(({ icon: Icon, text }) => (
                 <li key={text} className="flex items-center gap-2 bg-white rounded-xl px-3 py-2.5 border border-blush-2/70"><Icon className="w-4 h-4 text-brand" /> {text}</li>

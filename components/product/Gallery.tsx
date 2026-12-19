@@ -3,11 +3,11 @@ import FillImage from "@/components/ui/FillImage";
 import { getImageProps } from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { ChevronLeft, ChevronRight, Palette, X, ZoomIn } from "lucide-react";
+import { ChevronLeft, ChevronRight, Palette, Play, X, ZoomIn } from "lucide-react";
 import { useVariant } from "./VariantProvider";
 
 /** Product photos: big image with a soft fade between photos, arrows, swipe on phones and thumbnails. */
-export default function Gallery({ alt, alts }: { alt: string; alts?: Record<string, string> }) {
+export default function Gallery({ alt, alts, video }: { alt: string; alts?: Record<string, string>; video?: string }) {
   const { images, paper, setPaper } = useVariant();
   const [i, setI] = useState(0);
   const [showPaper, setShowPaper] = useState(false);
@@ -51,7 +51,10 @@ export default function Gallery({ alt, alts }: { alt: string; alts?: Record<stri
   const [hi, setHi] = useState<string | null>(null);
   const fetchOriginal = (u: string) => { const im = new window.Image(); im.onload = () => setHi((h) => (h === u ? h : u === srcRef.current ? u : h)); im.src = u; };
   const srcRef = useRef("");
-  const go = (d: number) => { setShowPaper(false); setI((n) => (n + d + images.length) % images.length); };
+  // A product video (if any) is one extra slide after the photos.
+  const count = images.length + (video ? 1 : 0);
+  const onVideo = !!video && i === images.length;
+  const go = (d: number) => { setShowPaper(false); setI((n) => (n + d + count) % count); };
   const previewing = showPaper && paper?.image;
   const src = previewing ? paper!.image! : images[Math.min(i, images.length - 1)];
 
@@ -78,10 +81,14 @@ export default function Gallery({ alt, alts }: { alt: string; alts?: Record<stri
           <FillImage key={im} src={im} alt={alts?.[im] ?? `${alt} – photo ${idx + 1}`} w={540} h={540} sizes="(max-width: 1024px) 92vw, 540px" quality={72} priority={idx === 0} loading="eager"
             className={`object-cover transition-opacity duration-300 ${!previewing && idx === Math.min(i, images.length - 1) ? "opacity-100" : "opacity-0"}`} />
         ))}
+        {onVideo && (
+          <video src={video} poster={images[0]?.startsWith("http") ? images[0] : undefined} className="absolute inset-0 z-[2] w-full h-full object-contain bg-black"
+            controls autoPlay muted loop playsInline preload="metadata" aria-label={`${alt} video`} />
+        )}
         {previewing && <FillImage key={src} src={src} alt={`${alt} – ${paper!.label} wrapping preview`} w={540} h={540} className="object-cover gallery-in" />}
         <button type="button" onPointerDown={() => fetchOriginal(src)} onClick={() => { setZoom(true); setZoomed(false); }} aria-label="Zoom photo"
           className="absolute inset-0 z-[1] cursor-zoom-in" />
-        <span className="pointer-events-none absolute right-3 bottom-3 sm:bottom-auto sm:top-3 z-[2] w-9 h-9 rounded-full bg-white/85 text-ink grid place-items-center shadow-md"><ZoomIn className="w-4 h-4" /></span>
+        <span className={`pointer-events-none absolute right-3 bottom-3 sm:bottom-auto sm:top-3 z-[2] ${onVideo ? "hidden" : ""} w-9 h-9 rounded-full bg-white/85 text-ink grid place-items-center shadow-md`}><ZoomIn className="w-4 h-4" /></span>
         {previewing && (
           <div className="absolute top-3 inset-x-3 flex items-center justify-between gap-2">
             <span className="glass text-brand text-xs sm:text-sm font-semibold px-3 py-1.5 rounded-full flex items-center gap-1.5">
@@ -92,17 +99,17 @@ export default function Gallery({ alt, alts }: { alt: string; alts?: Record<stri
             </button>
           </div>
         )}
-        {images.length > 1 && (
+        {count > 1 && (
           <>
             <button onClick={() => go(-1)} aria-label="Previous photo" className="z-[2] absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/85 backdrop-blur grid place-items-center shadow-md opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition"><ChevronLeft className="w-5 h-5" /></button>
             <button onClick={() => go(1)} aria-label="Next photo" className="z-[2] absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/85 backdrop-blur grid place-items-center shadow-md opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition"><ChevronRight className="w-5 h-5" /></button>
             <div className="absolute bottom-3 inset-x-0 flex justify-center gap-1.5 sm:hidden">
-              {images.map((_, idx) => <span key={idx} className={`h-1.5 rounded-full transition-all ${idx === i && !previewing ? "w-5 bg-white" : "w-1.5 bg-white/60"}`} />)}
+              {Array.from({ length: count }, (_, idx) => <span key={idx} className={`h-1.5 rounded-full transition-all ${idx === i && !previewing ? "w-5 bg-white" : "w-1.5 bg-white/60"}`} />)}
             </div>
           </>
         )}
       </div>
-      {images.length > 1 && (
+      {count > 1 && (
         <div className="mt-3 grid grid-cols-5 gap-2 sm:gap-3">
           {images.map((s, idx) => (
             <button key={s} onClick={() => { setShowPaper(false); setI(idx); }} aria-label={`View photo ${idx + 1}`}
@@ -110,6 +117,13 @@ export default function Gallery({ alt, alts }: { alt: string; alts?: Record<stri
               <FillImage src={s} alt={alts?.[s] ?? `${alt} – photo ${idx + 1}`} w={120} h={120} loading="eager" className="object-cover" />
             </button>
           ))}
+          {video && (
+            <button onClick={() => { setShowPaper(false); setI(images.length); }} aria-label="Play video"
+              className={`relative aspect-square rounded-xl sm:rounded-2xl overflow-hidden border-2 transition ${onVideo ? "border-brand" : "border-transparent opacity-75 hover:opacity-100"}`}>
+              <FillImage src={images[0]} alt="" w={120} h={120} loading="eager" className="object-cover" />
+              <span className="absolute inset-0 grid place-items-center bg-black/35 text-white"><Play className="w-6 h-6 fill-white" /></span>
+            </button>
+          )}
         </div>
       )}
       {/* Rendered on <body> so it covers the whole page (the photo column is sticky, which traps z-index). */}
