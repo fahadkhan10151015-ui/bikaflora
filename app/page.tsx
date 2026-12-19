@@ -45,7 +45,10 @@ const heroOpening = getImageProps({ src: (siteConfig.hero?.video as { image?: st
 export default function Home() {
   // Hero picture hints: React lifts these <link> tags into <head>, so the picture starts downloading straight away
   // (before the inline styles). Plain <link> elements (not preload()) only apply on this page, not on prefetches.
-  const popular = featuredProducts().slice(0, 4);
+  const freshFlowers = productsInCategory("fresh-flowers");
+  const freshPicks = ["classic-red-rose-bouquet", "premium-pink-rose-bouquet"].flatMap((slug) => freshFlowers.filter((p) => p.slug === slug && p.categories.includes("best-seller")));
+  const featured = featuredProducts().filter((p) => p.categories.includes("best-seller") && !p.categories.includes("add-ons"));
+  const popular = [...featured.filter((p) => !p.categories.includes("fresh-flowers")).slice(0, 4 - freshPicks.length), ...freshPicks].slice(0, 4);
   return (
     <>
       <link rel="preload" as="image" imageSrcSet={heroOpening.srcSet} imageSizes={heroOpening.sizes} href={heroOpening.src} fetchPriority="high" />
@@ -54,9 +57,8 @@ export default function Home() {
       <section className="bg-white border-b border-blush-2"><div className="container-x py-8"><TrustBar /></div></section>
 
       <CategoryCircles />
-      <SeasonBanner />
 
-      {/* PRODUCTS (like a shop front). Rows with fewer than 2 products hide themselves. */}
+      {/* PRODUCTS (like a shop front). Empty rows hide themselves. */}
       <ProductRow eyebrow="Customer favourites" title="Best Sellers" href="/category/best-seller" items={popular} total={productsInCategory("best-seller").length} />
 
       {/* Everything below is drawn only when the visitor scrolls near it (much less work for phones on first load). */}
@@ -72,13 +74,15 @@ export default function Home() {
           return { items, total: all.length };
         };
         // Best Sellers + these category rows. They sit inside .home-lazy, so phones only draw them when scrolled near.
-        return ["graduation-bouquets", "premium-bouquets", "below-100", "anniversary-valentine-bouquets", "chocolate-flower-bouquets", "crochet-bouquets"].map((s) => [s]).map(([slug, eyebrow, title]) => {
+        return ["fresh-flowers", "graduation-bouquets", "premium-bouquets", "below-100", "anniversary-valentine-bouquets", "chocolate-flower-bouquets", "crochet-bouquets"].map((s) => [s]).map(([slug, eyebrow, title]) => {
           const c = getCategory(slug);
           if (!c) return null;
           const { items, total } = pick(slug);
           return <ProductRow key={slug} eyebrow={eyebrow ?? c.short} title={title ?? c.name} href={`/category/${slug}`} items={items} total={total} />;
         });
       })()}
+
+      <SeasonBanner />
 
       {/* HOW IT'S MADE: 3D build of a real bouquet (after all the products) */}
       <BouquetCraft />

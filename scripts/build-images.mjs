@@ -17,6 +17,9 @@ const PUB = path.join(ROOT, "public");
 const OUT = path.join(PUB, "_img");
 const WIDTHS = [128, 320, 640, 1080, 1920]; // keep in sync with lib/image-loader.ts
 const QUALITY = 74;
+// Cards and mobile galleries are viewed much smaller than full HD. Keep the originals
+// and existing URLs; make small product variants lighter without adding any new sizes.
+const productQuality = (key, width) => width <= 640 && /(^|\/)products\//.test(key) ? 68 : QUALITY;
 const SB_MARK = "/storage/v1/object/public/";
 const SKIP_DIRS = new Set(["_img", "video", "fonts", "brand"]);
 const EXT = /\.(webp|jpe?g|png|avif)$/i;
@@ -42,7 +45,7 @@ async function variants(input, key) {
     await sharp(input, { failOn: "none" })
       .rotate()
       .resize({ width: Math.min(w, meta.width || w), withoutEnlargement: true })
-      .webp({ quality: QUALITY, effort: 4 })
+      .webp({ quality: productQuality(key, w), effort: 4 })
       .toFile(file);
   }
 }

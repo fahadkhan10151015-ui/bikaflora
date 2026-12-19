@@ -10,16 +10,16 @@ import { floristScore } from "@/data/florist-picks";
 import CardActions from "./CardActions";
 import HeartButton from "@/components/favourites/HeartButton";
 
-export default function ProductCard({ p, priority = false }: { p: CardItem; priority?: boolean }) {
+export default function ProductCard({ p, priority = false, lightweight = false }: { p: CardItem; priority?: boolean; lightweight?: boolean }) {
   const second = p.images[1];
   return (
     <div className="card-in group tilt bg-white transition rounded-2xl sm:rounded-3xl overflow-hidden border border-line flex flex-col h-full shadow-[0_1px_2px_rgba(16,23,42,.04)]">
       <div className="relative">
-        <Link href={`/product/${p.slug}`} className="card-in-img relative block aspect-square overflow-hidden bg-blush">
-          <Photo src={p.images[0]} alt={`${p.name} – soap flower bouquet delivery KL & Selangor`} w={320} h={320} sizes="(max-width: 639px) 47vw, (max-width: 1023px) 31vw, 290px" quality={70}
+        <Link href={`/product/${p.slug}`} prefetch={lightweight ? false : undefined} className="card-in-img relative block aspect-square overflow-hidden bg-blush">
+          <Photo src={p.images[0]} alt={`${p.name} – soap flower bouquet delivery KL & Selangor`} w={320} h={320} sizes="(max-width: 1023px) 46vw, (max-width: 1399px) 23vw, 290px" quality={70}
              imgClassName="transition duration-700 group-hover:scale-105" priority={priority} />
-          {second && (
-            <Photo src={second} alt={`${p.name} bouquet by BikaFlora, another view`} w={320} h={320} sizes="(max-width: 639px) 47vw, (max-width: 1023px) 31vw, 290px" quality={70}
+          {second && !lightweight && (
+            <Photo src={second} alt={`${p.name} bouquet by BikaFlora, another view`} w={320} h={320} sizes="(max-width: 1023px) 46vw, (max-width: 1399px) 23vw, 290px" quality={70}
               className="hidden [@media(hover:hover)]:block opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
           )}
           {p.badge && <span className="absolute top-2 left-2 sm:top-3 sm:left-3 badge-new text-[10px] sm:text-xs font-semibold px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full shadow-sm">{p.badge}</span>}
@@ -28,7 +28,7 @@ export default function ProductCard({ p, priority = false }: { p: CardItem; prio
         <HeartButton slug={p.slug} name={p.name} className="absolute bottom-2 right-2 sm:bottom-3 sm:right-3 w-8 h-8 sm:w-10 sm:h-10 z-10" />
       </div>
       <div className="p-2.5 sm:p-4 flex flex-col flex-1">
-        <Link href={`/product/${p.slug}`}>
+        <Link href={`/product/${p.slug}`} prefetch={lightweight ? false : undefined}>
           <h3 className="font-serif text-[15px] sm:text-lg leading-snug hover:text-brand line-clamp-2 min-h-[2.5em]">{p.name}</h3>
         </Link>
         <div className="mt-1.5 flex flex-wrap items-center justify-between gap-x-2 gap-y-1">

@@ -36,14 +36,17 @@ export default function HeaderClient({ categories, topAreas }: { categories: Nav
           <nav className="hidden lg:flex items-center gap-7 text-[15px] font-medium">
             <div className="relative group">
               <button className="flex items-center gap-1 hover:text-brand">Categories <ChevronDown className="w-4 h-4" /></button>
-              <div className="invisible opacity-0 group-hover:visible group-hover:opacity-100 transition absolute left-0 top-full pt-3">
-                <div className="bg-white rounded-2xl shadow-xl border border-blush-2 p-3 w-72 grid">
+              <div className="invisible opacity-0 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 transition absolute left-0 top-full pt-3">
+                <div className="bg-white rounded-2xl shadow-xl border border-blush-2 p-3 w-[34rem] max-w-[calc(100vw-2rem)] max-h-[calc(100dvh-140px)] overflow-y-auto">
+                  <div className="grid grid-cols-2 gap-1">
                   {categories.map((c) => (
-                    <Link key={c.slug} href={`/category/${c.slug}`} className="px-3 py-2 rounded-lg hover:bg-blush">
+                    <Link key={c.slug} href={`/category/${c.slug}`} prefetch={false} className="px-3 py-2.5 rounded-xl hover:bg-blush">
                       <div className="font-medium">{c.name}</div>
                       <div className="text-xs text-muted">{c.short}</div>
                     </Link>
                   ))}
+                  </div>
+                  <Link href="/shop" prefetch={false} className="mt-2 flex items-center justify-center gap-1.5 rounded-xl bg-blush px-3 py-2.5 font-semibold text-brand hover:bg-blush-2">View all bouquets <ArrowRight className="w-4 h-4" /></Link>
                 </div>
               </div>
             </div>
@@ -90,8 +93,13 @@ export default function HeaderClient({ categories, topAreas }: { categories: Nav
                 </div>
                 <Link href="/flower-delivery" onClick={() => setOpen(false)} className="inline-flex items-center gap-1 py-1 font-semibold text-brand">View all delivery areas <ArrowRight className="w-4 h-4" /></Link>
               </details>
-              <div className="pt-2 text-xs eyebrow">Categories</div>
-              {categories.map((c) => <Link key={c.slug} href={`/category/${c.slug}`} onClick={() => setOpen(false)} className="py-1.5 text-muted">{c.name}</Link>)}
+              <details className="group py-1">
+                <summary className="py-1 font-medium list-none flex items-center justify-between cursor-pointer">Categories <ChevronDown className="w-4 h-4 transition group-open:rotate-180" /></summary>
+                <div className="grid grid-cols-2 gap-1.5 pt-2 pb-2">
+                  {categories.map((c) => <Link key={c.slug} href={`/category/${c.slug}`} prefetch={false} onClick={() => setOpen(false)} className="px-3 py-2.5 rounded-xl bg-blush/50 hover:bg-blush text-sm leading-snug text-ink">{c.name}</Link>)}
+                </div>
+                <Link href="/shop" prefetch={false} onClick={() => setOpen(false)} className="inline-flex items-center gap-1 py-2 font-semibold text-brand">View all bouquets <ArrowRight className="w-4 h-4" /></Link>
+              </details>
               <Link rel="nofollow" href={user ? "/account" : "/login"} onClick={() => setOpen(false)} className="btn btn-outline mt-3">
                 <User className="w-4 h-4" /> {user ? "My Account" : "Login / Sign up"}
               </Link>
