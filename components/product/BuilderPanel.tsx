@@ -67,7 +67,7 @@ export default function BuilderPanel({ p }: { p: Product }) {
               <p className="text-sm font-semibold mb-2">
                 <span className="text-gold-deep mr-1.5">{gi + 1}.</span>{g.title}{g.hint && <span className="font-normal text-muted"> {g.hint}</span>}
               </p>
-              <div className={`grid gap-2 ${g.options.length === 4 ? "grid-cols-2 sm:grid-cols-4" : "grid-cols-3"}`}>
+              <div className={`grid gap-2 ${({ 2: "grid-cols-2", 4: "grid-cols-2 sm:grid-cols-4", 5: "grid-cols-3 sm:grid-cols-5" } as Record<number, string>)[g.options.length] ?? "grid-cols-3"}`}>
                 {g.options.map((o) => {
                   const on = picks[g.id] === o.id;
                   const Icon = o.icon ? icons[o.icon] : null;
