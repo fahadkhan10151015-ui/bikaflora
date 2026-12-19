@@ -46,7 +46,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ slug:
               ? <div className="mt-5 text-lg md:text-xl text-ink/75 max-w-3xl leading-relaxed prose-intro" dangerouslySetInnerHTML={{ __html: seo.intro }} />
               : <p className="mt-5 text-lg md:text-xl text-ink/75 max-w-2xl leading-relaxed">{c.intro}</p>}
             <div className="mt-6 flex flex-wrap gap-2.5 text-sm md:text-[15px]">
-              {[[Zap, "Same-day delivery"], [Camera, "Photo before delivery"], [Hourglass, "Lasts for months"]].map(([I, t]) => {
+              {[[Zap, "Same-day delivery"], [Camera, "Photo before delivery"], ...(c.slug === "fresh-flowers" ? [] : [[Hourglass, "Lasts for months"]])].map(([I, t]) => {
                 const Icon = I as typeof Zap;
                 return <span key={t as string} className="inline-flex items-center gap-2 rounded-full bg-white/80 border border-blush-2 px-4 py-2 font-medium text-ink"><Icon className="w-4 h-4 text-brand" />{t as string}</span>;
               })}
