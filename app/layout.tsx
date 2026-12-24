@@ -25,6 +25,8 @@ export const metadata: Metadata = {
   title: { default: `${site.name} | Florist & Flower Delivery KL & Selangor`, template: `%s | ${site.name}` },
   description: site.description,
   applicationName: site.name,
+  // Google Search Console ownership (fahadkhan10151015 account)
+  verification: { google: "VX2O0EHoXViu902dv4UFJmTwtDmZeT15PjenfpHDoBE" },
   openGraph: { siteName: site.name, locale: "en_MY", type: "website", images: [siteImages.cover] },
   robots: { index: true, follow: true },
   icons: { icon: "/icon.svg" },
