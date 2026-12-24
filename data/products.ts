@@ -605,7 +605,7 @@ export const products: Product[] = [
     price: 136,
     compareAt: 155,
     categories: ["crochet-bouquets", "birthday-flowers", "flowers-for-her"],
-    images: ["/products/crochet-pink-paradise/crochet-flower-bouquet-bunny-doll.webp", "/products/crochet-pink-paradise/crochet-pink-paradise-table.webp", "/products/crochet-pink-paradise/crochet-pink-paradise-detail-collage.webp", "/products/crochet-pink-paradise/crochet-pink-paradise-size-40x55cm.webp"],
+    images: ["/products/crochet-pink-paradise/crochet-pink-paradise-bouquet-kl.webp", "/products/crochet-pink-paradise/crochet-pink-paradise-top-view.webp", "/products/crochet-pink-paradise/crochet-flower-bouquet-held-pink-wrapping.webp", "/products/crochet-pink-paradise/crochet-pink-paradise-bouquet-gift.webp"],
     badge: "Handmade",
     short: "Hand-crocheted roses and daisies with a cute bunny doll in pink wrapping.",
     description: "Every flower is crocheted by hand. A large crochet rose and bright crochet daisies sit around a cute bunny doll, with dried bunny tails, premium pink wrapping and an organza ribbon. It never wilts and makes a sweet keepsake.",
