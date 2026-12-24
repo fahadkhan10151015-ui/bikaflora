@@ -30,7 +30,7 @@ export default function FestiveHero({ h1, intro, count, image, name, path }: { h
           <p className="mt-3 inline-flex items-center gap-2 text-sm text-white/80"><CalendarHeart className="w-4 h-4 text-[#e8cf98]" /> Busiest days of the year: pre-order early on WhatsApp.</p>
           <div className="mt-7 flex flex-wrap gap-3">
             <a href="#bouquets" className="btn bg-[#c9a45c] text-[#14110a] hover:bg-[#d8b56c]">See festive bouquets <ArrowDown className="w-4 h-4" /></a>
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/25 px-4 py-2 text-sm text-white/90"><Gift className="w-4 h-4 text-[#e8cf98]" /> From RM65 · card included</span>
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/25 px-4 py-2 text-sm text-white/90"><Gift className="w-4 h-4 text-[#e8cf98]" /> From RM49 · card included</span>
           </div>
         </div>
         <div className="relative hidden md:block">

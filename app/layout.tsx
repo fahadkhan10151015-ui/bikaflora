@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   verification: { google: "VX2O0EHoXViu902dv4UFJmTwtDmZeT15PjenfpHDoBE" },
   openGraph: { siteName: site.name, locale: "en_MY", type: "website", images: [siteImages.cover] },
   robots: { index: true, follow: true },
-  icons: { icon: "/icon.svg" },
+  icons: { icon: [{ url: "/icon.svg", type: "image/svg+xml" }, { url: "/favicon.ico", sizes: "48x48" }], apple: "/apple-touch-icon.png" },
 };
 
 export const viewport: Viewport = { themeColor: "#1f2a44" };
