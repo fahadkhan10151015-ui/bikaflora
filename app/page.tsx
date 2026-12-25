@@ -23,6 +23,7 @@ import TrustBar from "@/components/sections/TrustBar";
 import Reviews from "@/components/sections/Reviews";
 import Faq from "@/components/sections/Faq";
 import MomentsCarousel from "@/components/sections/MomentsCarousel";
+import ShopByPerson from "@/components/sections/ShopByPerson";
 import WhatsAppButton from "@/components/whatsapp/WhatsAppButton";
 import { site } from "@/lib/site";
 import { pageMeta } from "@/lib/seo";
@@ -81,6 +82,9 @@ export default function Home() {
           return <ProductRow key={slug} eyebrow={eyebrow ?? c.short} title={title ?? c.name} href={`/category/${slug}`} items={items} total={total} />;
         });
       })()}
+
+      {/* SHOP BY PERSON + BUDGET (under the products) */}
+      <ShopByPerson />
 
       <SeasonBanner />
 
