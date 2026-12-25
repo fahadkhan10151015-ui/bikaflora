@@ -34,7 +34,7 @@ export default function HeaderClient({ categories, topAreas }: { categories: Nav
       <div className="bg-white/90 backdrop-blur border-b border-blush-2">
         <div className="container-x flex items-center justify-between h-16 md:h-20">
           <Logo />
-          <nav className="hidden lg:flex items-center gap-7 text-[15px] font-medium">
+          <nav className="hidden lg:flex items-center gap-3.5 xl:gap-7 text-[14px] xl:text-[15px] font-medium whitespace-nowrap">
             <div className="relative group">
               <button className="flex items-center gap-1 hover:text-brand">Categories <ChevronDown className="w-4 h-4" /></button>
               <div className="invisible opacity-0 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 transition absolute left-0 top-full pt-3">
@@ -71,14 +71,14 @@ export default function HeaderClient({ categories, topAreas }: { categories: Nav
             {nav.map((n) => <Link key={n.href} href={n.href} className="hover:text-brand">{n.label}</Link>)}
           </nav>
           <div className="flex items-center gap-1 min-[400px]:gap-2 shrink-0">
-            <Link rel="nofollow" href={user ? "/account" : "/login"} className="hidden sm:flex items-center gap-2 text-sm font-medium px-3 py-2 rounded-full hover:bg-blush">
-              <User className="w-5 h-5" /> {user ? displayName(user) : "Login"}
+            <Link rel="nofollow" href={user ? "/account" : "/login"} aria-label={user ? "My account" : "Login"} className="hidden sm:flex items-center gap-2 text-sm font-medium px-3 py-2 rounded-full hover:bg-blush">
+              <User className="w-5 h-5" /> <span className="lg:hidden xl:inline">{user ? displayName(user) : "Login"}</span>
             </Link>
             <span className="hidden sm:contents"><ThemeToggle /></span>
             <SiteSearch />
             <FavouritesLink />
             <OrderListButton />
-            <WhatsAppButton label="WhatsApp" className="btn btn-wa !py-2 !px-3 min-[400px]:!px-4 text-sm [&>span]:hidden sm:[&>span]:inline" iconClassName="w-4 h-4" />
+            <WhatsAppButton label="WhatsApp" className="btn btn-wa !py-2 !px-2.5 min-[400px]:!px-4 text-sm [&>span]:hidden sm:[&>span]:inline" iconClassName="w-4 h-4" />
             <button className="lg:hidden p-1.5 min-[400px]:p-2" onClick={() => setOpen(!open)} aria-label="Menu">
               {open ? <X /> : <Menu />}
             </button>

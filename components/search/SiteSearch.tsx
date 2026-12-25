@@ -55,8 +55,9 @@ export default function SiteSearch() {
   return (
     <>
       <button type="button" onClick={show} onPointerEnter={() => load()} aria-label="Search bouquets and categories" title="Search"
-        className="grid place-items-center w-9 h-9 rounded-full hover:bg-blush transition">
-        <Search className="w-5 h-5" />
+        className="flex items-center justify-center gap-1.5 h-8 min-w-8 px-1.5 min-[400px]:h-9 min-[400px]:min-w-9 min-[400px]:px-2 xl:px-3.5 rounded-full bg-brand text-white shadow-sm ring-1 ring-gold/60 hover:bg-brand-dark transition">
+        <Search className="w-[18px] h-[18px]" strokeWidth={2.5} />
+        <span className="hidden xl:inline text-sm font-semibold">Search</span>
       </button>
       {open && createPortal(
         <div className="fixed inset-0 z-[60] bg-deep/50 backdrop-blur-sm" onClick={() => setOpen(false)}>
